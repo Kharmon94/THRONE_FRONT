@@ -2,12 +2,27 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { CalendarDays, Menu, X } from "lucide-react";
 import { ThroneIcon } from "./ThroneIcon";
-import { BLOG_URL } from "../../config/site";
+import { BLOG_URL, bookingHref } from "../../config/site";
+import { SERVICES, servicePath } from "../../config/services";
+
+// On the homepage, section links stay in-page (#...). On other pages (service
+// pages) they point back to the homepage section.
+const isHome = () => {
+  const p = window.location.pathname.replace(/\/+$/, "");
+  return p === "" || p === "/appointments" || p === "/projects";
+};
+const sectionHref = (hash: string) => (isHome() ? hash : "/" + hash);
+
+// Short labels so all four service pages fit on one line in the desktop bar.
+const NAV_SHORT: Record<string, string> = {
+  "booking-custom-software": "Booking & software",
+  "business-app-integrations": "Integrations",
+};
 
 const NAV = [
   { href: "#services", label: "Services" },
+  ...SERVICES.map((s) => ({ href: servicePath(s.slug), label: s.navLabel, service: true })),
   { href: "#projects", label: "Work" },
-  { href: "#contact", label: "Book a call" },
 ];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -82,7 +97,7 @@ export function SiteHeader() {
   }, [open]);
 
   const onDrawerLink = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    if (href.startsWith("#")) {
+    if (href.startsWith("#") && isHome()) {
       e.preventDefault();
       pendingHash.current = href;
     }
@@ -111,7 +126,7 @@ export function SiteHeader() {
         aria-hidden={!open}
       >
         <div className="flex items-center justify-between mb-8">
-          <a href="#top" onClick={(e) => onDrawerLink(e, "#top")} aria-label="Throne Tech — home">
+          <a href="/" onClick={(e) => onDrawerLink(e, "#top")} aria-label="Throne Tech — home">
             <ThroneIcon size={40} />
           </a>
           <button
@@ -128,8 +143,8 @@ export function SiteHeader() {
           {NAV.map((item) => (
             <a
               key={item.href}
-              href={item.href}
-              onClick={(e) => onDrawerLink(e, item.href)}
+              href={item.href.startsWith("#") ? sectionHref(item.href) : item.href}
+              onClick={(e) => onDrawerLink(e, item.href.startsWith("#") ? sectionHref(item.href) : item.href)}
               className="block py-4 brand-nav-link"
               style={{ borderBottom: "1px solid rgba(212,175,55,0.14)", fontSize: "1rem" }}
             >
@@ -147,7 +162,7 @@ export function SiteHeader() {
             Blog
           </a>
         </nav>
-        <a href="#contact" onClick={(e) => onDrawerLink(e, "#contact")} className="brand-btn mt-8 w-full">
+        <a href={bookingHref("header-menu")} onClick={() => setOpen(false)} className="brand-btn mt-8 w-full">
           <CalendarDays size={16} aria-hidden="true" /> Schedule a Conversation
         </a>
       </div>
@@ -165,7 +180,7 @@ export function SiteHeader() {
       }}
     >
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">
-        <a href="#top" aria-label="Throne Tech — home" className="flex items-center">
+        <a href={isHome() ? "#top" : "/"} aria-label="Throne Tech — home" className="flex items-center">
           {/* Approved avatar mark, header only: 56px mobile, 64px from md (fits the 72px bar). */}
           <img
             src="/brand/throne-tech-avatar.svg"
@@ -178,16 +193,27 @@ export function SiteHeader() {
           />
         </a>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-6">
-          {NAV.slice(0, 2).map((item) => (
-            <a key={item.href} href={item.href} className="brand-nav-link">
-              {item.label}
+        <nav aria-label="Primary" className="hidden md:flex items-center gap-4 lg:gap-5">
+          <a href={sectionHref("#services")} className="brand-nav-link">
+            Services
+          </a>
+          {SERVICES.map((s) => (
+            <a
+              key={s.slug}
+              href={servicePath(s.slug)}
+              className="brand-nav-link hidden xl:inline"
+              style={{ whiteSpace: "nowrap" }}
+            >
+              {NAV_SHORT[s.slug] || s.navLabel}
             </a>
           ))}
+          <a href={sectionHref("#projects")} className="brand-nav-link">
+            Work
+          </a>
           <a href={BLOG_URL} className="brand-nav-link" target="_blank" rel="noopener">
             Blog
           </a>
-          <a href="#contact" className="brand-btn">
+          <a href={bookingHref("header")} className="brand-btn" style={{ whiteSpace: "nowrap" }}>
             <CalendarDays size={16} aria-hidden="true" /> Schedule a Conversation
           </a>
         </nav>

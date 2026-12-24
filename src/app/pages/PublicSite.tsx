@@ -11,8 +11,11 @@ import { SiteFooter } from "../components/SiteFooter";
 export function PublicSite() {
   // The blog links to /appointments; land those visitors on the booking section.
   useEffect(() => {
-    if (window.location.pathname.replace(/\/$/, "") === "/appointments" && !window.location.hash) {
-      requestAnimationFrame(() => document.getElementById("contact")?.scrollIntoView());
+    const path = window.location.pathname.replace(/\/$/, "");
+    // /projects is the work section (the bare path used to return 404).
+    const target = path === "/appointments" ? "contact" : path === "/projects" ? "projects" : null;
+    if (target && !window.location.hash) {
+      requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView());
     }
   }, []);
 

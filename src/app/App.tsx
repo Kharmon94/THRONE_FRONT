@@ -5,6 +5,9 @@ import { ProjectsProvider } from "./context/ProjectsContext";
 import { PublicSite } from "./pages/PublicSite";
 import { NewsletterPage } from "./pages/NewsletterPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
+import { ServicePage, ServicesIndexPage } from "./pages/ServicePage";
+import { SERVICES, SERVICES_INDEX_PATH, servicePath } from "../config/services";
+import { captureBookingSource } from "../utils/bookingSource";
 import { AdminLogin } from "./components/admin/AdminLogin";
 import { AdminShell } from "./components/admin/AdminShell";
 import { AdminProjects } from "./components/admin/AdminProjects";
@@ -100,10 +103,30 @@ function AppContent() {
 const currentPath = () => window.location.pathname.replace(/\/+$/, "");
 
 export default function App() {
-  if (currentPath() === "/privacy") {
+  useEffect(() => {
+    captureBookingSource();
+  }, []);
+
+  const path = currentPath();
+  if (path === SERVICES_INDEX_PATH) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <ServicesIndexPage />
+      </MotionConfig>
+    );
+  }
+  const service = SERVICES.find((s) => servicePath(s.slug) === path);
+  if (service) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <ServicePage service={service} />
+      </MotionConfig>
+    );
+  }
+  if (path === "/privacy") {
     return <PrivacyPage />;
   }
-  if (currentPath() === "/newsletter") {
+  if (path === "/newsletter") {
     return (
       <MotionConfig reducedMotion="user">
         <NewsletterPage />

@@ -1,4 +1,5 @@
-import { CalendarDays, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+import { BookingButton, BookingPartnerNote } from "./BookingCta";
 
 // Copy is limited to facts already stated on the site and the approved blog:
 // Throne Technology builds websites and custom software and books conversations.
@@ -22,13 +23,12 @@ export function Hero() {
           below to schedule a conversation.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
-          <a href="#contact" className="brand-btn">
-            <CalendarDays size={16} aria-hidden="true" /> Schedule a Conversation
-          </a>
+          <BookingButton refTag="home-hero" label="Schedule a Conversation" />
           <a href="#projects" className="brand-btn-ghost">
             See our work <ArrowRight size={16} aria-hidden="true" />
           </a>
         </div>
+        <BookingPartnerNote />
       </div>
     </section>
   );

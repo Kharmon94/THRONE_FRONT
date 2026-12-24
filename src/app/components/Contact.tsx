@@ -6,6 +6,8 @@ import { GlassCard } from "./GlassCard";
 import { MonthCalendar } from "./MonthCalendar";
 import { BookingStepIndicator } from "./BookingStepIndicator";
 import { useReduceAnimations } from "../../hooks/useReduceAnimations";
+import { notesWithSource } from "../../utils/bookingSource";
+import { BookingPartnerNote } from "./BookingCta";
 import {
   addMonths,
   dateKeyInZone,
@@ -79,7 +81,7 @@ export function Contact() {
   const [timezone, setTimezone] = useState("America/New_York");
   const [slotsLoading, setSlotsLoading] = useState(false);
   const [selectedSlot, setSelectedSlot] = useState<string | null>(null);
-  const [form, setForm] = useState({ name: "", email: "", company: "", notes: "" });
+  const [form, setForm] = useState({ name: "", email: "", company: "", notes: "", heard: "" });
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState("");
@@ -175,11 +177,11 @@ export function Contact() {
         name: form.name,
         email: form.email,
         company: form.company || undefined,
-        notes: form.notes || undefined,
+        notes: notesWithSource(form.notes, form.heard),
         starts_at: selectedSlot,
       });
       setSent(true);
-      setForm({ name: "", email: "", company: "", notes: "" });
+      setForm({ name: "", email: "", company: "", notes: "", heard: "" });
       setSelectedSlot(null);
       setSelectedDay(null);
       setStep(1);
@@ -217,6 +219,7 @@ export function Contact() {
           >
             Schedule a Conversation
           </h2>
+          <BookingPartnerNote align="center" />
         </motion.div>
 
         <motion.div
@@ -407,6 +410,23 @@ export function Contact() {
                         onChange={(e) => setForm((s) => ({ ...s, notes: e.target.value }))}
                         placeholder="Anything we should know before the call…"
                         style={{ ...inputBase, resize: "none" }}
+                        onFocus={(e) => focusStyle(e.target as HTMLElement)}
+                        onBlur={(e) => blurStyle(e.target as HTMLElement)}
+                      />
+                    </div>
+
+                    <div>
+                      <label htmlFor="book-heard" style={{ display: "block", color: "rgba(255,255,255,0.35)", fontSize: "0.7rem", fontFamily: "var(--font-ui)", textTransform: "uppercase", letterSpacing: "0.1em", marginBottom: "8px" }}>
+                        How did you hear about us? (optional)
+                      </label>
+                      <input
+                        type="text"
+                        id="book-heard"
+                        maxLength={80}
+                        value={form.heard}
+                        onChange={(e) => setForm((s) => ({ ...s, heard: e.target.value }))}
+                        placeholder="Google, a referral, social media…"
+                        style={inputBase}
                         onFocus={(e) => focusStyle(e.target as HTMLElement)}
                         onBlur={(e) => blurStyle(e.target as HTMLElement)}
                       />

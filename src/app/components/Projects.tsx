@@ -5,6 +5,7 @@ import { GlassCard } from "./GlassCard";
 import { useProjects } from "../context/ProjectsContext";
 import { isSafeHttpUrl } from "../../utils/url";
 import { useReduceAnimations } from "../../hooks/useReduceAnimations";
+import { BOOKING_IS_EXTERNAL, bookingHref } from "../../config/site";
 
 const ALL = "All";
 
@@ -21,6 +22,11 @@ export function Projects() {
     activeFilter === ALL ? published : published.filter((p) => p.category === activeFilter);
 
   const scrollToBooking = () => {
+    // Once booking moves to an external calendar (VITE_BOOKING_URL), go there instead.
+    if (BOOKING_IS_EXTERNAL) {
+      window.location.href = bookingHref("home-work");
+      return;
+    }
     document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
   };
 

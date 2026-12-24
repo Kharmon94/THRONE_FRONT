@@ -4,27 +4,75 @@
   "rewrites": [
     {
       "source": "/appointments",
-      "destination": "/index.html"
+      "destination": "/appointments.html"
     },
     {
       "source": "/appointments/",
-      "destination": "/index.html"
+      "destination": "/appointments.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/projects.html"
+    },
+    {
+      "source": "/projects/",
+      "destination": "/projects.html"
     },
     {
       "source": "/newsletter",
-      "destination": "/index.html"
+      "destination": "/newsletter.html"
     },
     {
       "source": "/newsletter/",
-      "destination": "/index.html"
+      "destination": "/newsletter.html"
     },
     {
       "source": "/privacy",
-      "destination": "/index.html"
+      "destination": "/privacy.html"
     },
     {
       "source": "/privacy/",
-      "destination": "/index.html"
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/services/",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/services/websites",
+      "destination": "/services/websites.html"
+    },
+    {
+      "source": "/services/websites/",
+      "destination": "/services/websites.html"
+    },
+    {
+      "source": "/services/booking-custom-software",
+      "destination": "/services/booking-custom-software.html"
+    },
+    {
+      "source": "/services/booking-custom-software/",
+      "destination": "/services/booking-custom-software.html"
+    },
+    {
+      "source": "/services/business-app-integrations",
+      "destination": "/services/business-app-integrations.html"
+    },
+    {
+      "source": "/services/business-app-integrations/",
+      "destination": "/services/business-app-integrations.html"
+    },
+    {
+      "source": "/services/marketing",
+      "destination": "/services/marketing.html"
+    },
+    {
+      "source": "/services/marketing/",
+      "destination": "/services/marketing.html"
     }
   ],
   "headers": [
@@ -38,7 +86,7 @@
       ]
     },
     {
-      "source": "index.html",
+      "source": "**/*.html",
       "headers": [
         {
           "key": "Cache-Control",

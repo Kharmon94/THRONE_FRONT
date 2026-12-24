@@ -6,7 +6,7 @@ import { BLOG_URL } from "../../config/site";
 // must match current code and verified provider settings; update it (and its
 // effective date) whenever they change.
 const CONTACT = "sales@thronetechnology.com";
-const EFFECTIVE = "November 8, 2026";
+const EFFECTIVE = "December 23, 2026";
 
 function H2({ children }: { children: ReactNode }) {
   return (
@@ -93,6 +93,11 @@ export function PrivacyPage() {
             When you book a call, we collect your name, email address, the time you pick, and anything you add (company, notes).
             We use it to arrange and, if needed, reschedule the call, including by email. We keep booking records until they are
             no longer needed; there is currently no automatic deletion schedule, so email {mail} if you&apos;d like yours deleted.
+          </P>
+          <P>
+            When you book a call, the site may also record how you found us with your booking request: the page or button you
+            came from, any campaign tags in the link you followed, the website that referred you, and your optional answer to
+            &ldquo;How did you hear about us?&rdquo;. We use this to see which channels bring people to us.
           </P>
 
           <H2>How long we keep newsletter data</H2>

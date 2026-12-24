@@ -1,68 +1,15 @@
 import { useRef } from "react";
 import { motion, useInView } from "motion/react";
-import { Code2, Smartphone, Palette, Cloud, Brain, Megaphone, ArrowRight } from "lucide-react";
-import { GlassCard } from "./GlassCard";
+import { ArrowRight } from "lucide-react";
 import { useReduceAnimations } from "../../hooks/useReduceAnimations";
+import { SERVICES, SERVICES_INDEX, servicePath } from "../../config/services";
 
-const services = [
-  {
-    icon: Code2,
-    title: "Web Development",
-    tagline: "Full-Stack Excellence",
-    desc: "From blazing-fast marketing sites to complex SaaS platforms, we build web experiences that convert and scale.",
-    color: "#D4AF37",
-    featured: true,
-  },
-  {
-    icon: Smartphone,
-    title: "Mobile Applications",
-    tagline: "iOS & Android",
-    desc: "Native-quality cross-platform apps with fluid animations, offline support, and seamless UX.",
-    color: "#C0C0C0",
-    featured: false,
-  },
-  {
-    icon: Palette,
-    title: "UI/UX Design",
-    tagline: "Pixel-Perfect Craft",
-    desc: "Design systems, user research, prototyping, and brand identity work that puts your product ahead.",
-    color: "#D4AF37",
-    featured: false,
-  },
-  {
-    icon: Cloud,
-    title: "Cloud & DevOps",
-    tagline: "Infinite Scale",
-    desc: "AWS & GCP architecture, Kubernetes, Docker, CI/CD pipelines, and infrastructure-as-code for zero-downtime deployments.",
-    color: "#C0C0C0",
-    featured: false,
-  },
-  {
-    icon: Brain,
-    title: "AI Integration",
-    tagline: "Productized AI",
-    desc: "Agents, RAG, and tool use—wired into real product features with the guardrails to ship safely.",
-    color: "#D4AF37",
-    featured: false,
-  },
-  {
-    icon: Megaphone,
-    title: "Digital Strategy",
-    tagline: "Growth Architecture",
-    desc: "Technical SEO, performance audits, conversion optimisation, and growth frameworks to scale your digital presence.",
-    color: "#C0C0C0",
-    featured: false,
-  },
-];
-
+// Homepage #services: the four services Throne Technology sells, each linking
+// to its own service page. Content comes from src/config/services.ts.
 export function Services() {
   const reduce = useReduceAnimations();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
-
-  const scrollToBooking = () => {
-    document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-  };
 
   return (
     <section id="services" className="pt-12 pb-6 md:pt-14 md:pb-8 px-4 relative" ref={ref}>
@@ -96,86 +43,34 @@ export function Services() {
             className="mt-4 max-w-xl mx-auto"
             style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-ui)", fontSize: "0.95rem" }}
           >
-            End-to-end digital solutions — from concept to launch and beyond.
+            Websites, booking and custom software, business app integrations, and marketing with our partner Black Collar.
           </p>
         </motion.div>
 
-        {/* Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {services.map(({ icon: Icon, title, tagline, desc, color, featured }, i) => (
+        {/* Service pages: crawlable pages for each core service. */}
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {SERVICES.map((s, i) => (
             <motion.div
-              key={title}
-              initial={{ opacity: 0, y: 40 }}
+              key={s.slug}
+              initial={{ opacity: 0, y: 30 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
-              transition={{
-                duration: reduce ? 0.3 : 0.55,
-                delay: reduce ? Math.min(0.1 + i * 0.03, 0.35) : 0.15 + i * 0.1,
-              }}
+              transition={{ duration: reduce ? 0.3 : 0.5, delay: reduce ? 0.05 : 0.1 + i * 0.08 }}
             >
-              <GlassCard
-                tilt
-                glow={`${color}15`}
-                className="p-6 h-full group cursor-default"
-                style={{
-                  border: featured ? `1px solid rgba(212,175,55,0.3)` : `1px solid ${color}18`,
-                  background: featured ? "rgba(212,175,55,0.05)" : "rgba(255,255,255,0.02)",
-                }}
+              <a
+                href={servicePath(s.slug)}
+                className="block h-full p-5 rounded-2xl transition-colors"
+                style={{ background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.2)" }}
               >
-                {featured && (
-                  <div
-                    className="absolute top-4 right-4 px-2.5 py-1 rounded-full text-xs"
-                    style={{
-                      background: "rgba(212,175,55,0.15)",
-                      border: "1px solid rgba(212,175,55,0.3)",
-                      color: "#D4AF37",
-                      fontFamily: "var(--font-ui)",
-                      fontWeight: 500,
-                    }}
-                  >
-                    Most Popular
-                  </div>
-                )}
-
-                <div
-                  className="w-12 h-12 rounded-2xl flex items-center justify-center mb-5"
-                  style={{
-                    background: `${color}15`,
-                    border: `1px solid ${color}25`,
-                    boxShadow: `0 0 20px ${color}15`,
-                  }}
-                >
-                  <Icon size={20} style={{ color }} />
-                </div>
-
-                <div
-                  style={{ color: `${color}99`, fontSize: "0.7rem", fontFamily: "var(--font-ui)", letterSpacing: "0.1em", textTransform: "uppercase" }}
-                  className="mb-1"
-                >
-                  {tagline}
-                </div>
-                <h3
-                  className="text-white mb-3"
-                  style={{ fontFamily: "var(--font-ui)", fontWeight: 700, fontSize: "1.05rem", letterSpacing: "-0.01em" }}
-                >
-                  {title}
-                </h3>
-                <p
-                  className="leading-relaxed mb-5"
-                  style={{ color: "rgba(255,255,255,0.45)", fontSize: "0.87rem", fontFamily: "var(--font-ui)" }}
-                >
-                  {desc}
-                </p>
-
-                {/* CTA row — scrolls to booking/contact */}
-                <button
-                  type="button"
-                  onClick={scrollToBooking}
-                  className="flex items-center gap-1.5 opacity-0 group-hover:opacity-100 transition-opacity duration-200 cursor-pointer bg-transparent border-0 p-0"
-                  style={{ color, fontSize: "0.8rem", fontFamily: "var(--font-ui)", fontWeight: 500 }}
-                >
-                  Learn more <ArrowRight size={13} />
-                </button>
-              </GlassCard>
+                <span className="font-display block" style={{ color: "var(--brand-offwhite)", fontSize: "1.25rem" }}>
+                  {s.navLabel}
+                </span>
+                <span className="block mt-2" style={{ color: "var(--brand-muted)", fontSize: "0.87rem", lineHeight: 1.6 }}>
+                  {SERVICES_INDEX.summaries[s.slug]}
+                </span>
+                <span className="inline-flex items-center gap-1.5 mt-3" style={{ color: "var(--brand-gold-lt)", fontSize: "0.85rem", fontWeight: 600 }}>
+                  Learn more <ArrowRight size={13} aria-hidden="true" />
+                </span>
+              </a>
             </motion.div>
           ))}
         </div>
