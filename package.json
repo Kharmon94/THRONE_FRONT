@@ -9,6 +9,7 @@
     "preview": "vite preview",
     "typecheck": "tsc -p tsconfig.json",
     "check": "npm run typecheck && npm run build",
+    "test:calculator": "node scripts/test-calculator.mjs",
     "figma:check": "node scripts/figma-sync.js check",
     "figma:diff": "node scripts/figma-sync.js diff"
   },

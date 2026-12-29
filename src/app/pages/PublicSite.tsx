@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import { Background } from "../components/Background";
 import { Services } from "../components/Services";
 import { Projects } from "../components/Projects";
@@ -7,17 +6,14 @@ import { SectionFlowArrow } from "../components/SectionFlowArrow";
 import { SiteHeader } from "../components/SiteHeader";
 import { Hero } from "../components/Hero";
 import { SiteFooter } from "../components/SiteFooter";
+import { HomeResources } from "../components/HomeResources";
+import { AppointmentsPage } from "./AppointmentsPage";
+import { ProjectsPage } from "./ProjectsPage";
 
 export function PublicSite() {
-  // The blog links to /appointments; land those visitors on the booking section.
-  useEffect(() => {
-    const path = window.location.pathname.replace(/\/$/, "");
-    // /projects is the work section (the bare path used to return 404).
-    const target = path === "/appointments" ? "contact" : path === "/projects" ? "projects" : null;
-    if (target && !window.location.hash) {
-      requestAnimationFrame(() => document.getElementById(target)?.scrollIntoView());
-    }
-  }, []);
+  const path = window.location.pathname.replace(/\/+$/, "");
+  if (path === "/appointments") return <AppointmentsPage />;
+  if (path === "/projects") return <ProjectsPage />;
 
   return (
     <div
@@ -36,6 +32,7 @@ export function PublicSite() {
           <Services />
           <SectionFlowArrow />
           <Projects />
+          <HomeResources />
         </main>
         <SiteFooter />
       </div>

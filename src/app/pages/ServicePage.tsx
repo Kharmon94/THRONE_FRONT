@@ -13,6 +13,7 @@ import {
   type ServicePageContent,
 } from "../../config/services";
 import { SITE_URL } from "../../config/site";
+import { CALCULATOR_PATH } from "../../config/publicPages";
 
 // /services and /services/<slug>. The same content is written into static HTML
 // at build time by scripts/prerender.mjs (for search engines and no-JS visits);
@@ -124,6 +125,15 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
               )}
             </section>
           ))}
+
+          {(service.slug === "business-app-integrations" || service.slug === "booking-custom-software") && (
+            <p className="mt-8" style={bodyStyle}>
+              Comparing subscriptions with a custom build?{" "}
+              <a href={CALCULATOR_PATH} className="underline" style={{ color: "var(--brand-gold-lt)" }}>
+                Use the Shopify app cost calculator
+              </a>.
+            </p>
+          )}
 
           {service.articles.length > 0 && (
             <section className="mt-12">

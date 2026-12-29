@@ -10,7 +10,8 @@
 // Files written:
 //   dist/services.html, dist/services/<slug>.html   -> /services, /services/<slug>
 //   dist/appointments.html                          -> /appointments
-//   dist/projects.html                              -> /projects (work section)
+//   dist/projects.html                              -> /projects
+//   dist/tools/shopify-app-cost-calculator.html     -> /tools/shopify-app-cost-calculator
 //   dist/privacy.html, dist/newsletter.html         -> /privacy, /newsletter
 // public/serve.json rewrites each path to its file.
 
@@ -120,7 +121,7 @@ function header() {
   const links = [
     ['/#services', "Services"],
     ...SERVICES.map((s) => [servicePath(s.slug), SHORT[s.slug] || s.navLabel]),
-    ['/#projects', "Work"],
+    ['/projects', "Work"],
     [BLOG_ORIGIN + "/", "Blog"],
   ]
     .map(([href, label]) => '<a class="brand-nav-link' + (SERVICES.some((x) => servicePath(x.slug) === href) ? ' hidden xl:inline' : '') + '" style="white-space:nowrap" href="' + href + '">' + esc(label) + "</a>")
@@ -145,15 +146,15 @@ function footer() {
     '<footer class="mt-16 px-4" style="background:#030213;border-top:1px solid rgba(212,175,55,0.18)">' +
     '<div class="max-w-6xl mx-auto py-12 grid gap-10 md:grid-cols-4">' +
     '<div><img src="/brand/throne-tech-avatar.svg" alt="" width="48" height="48" style="border-radius:11px" /><p class="mt-4" style="color:#cbced4;font-size:0.9rem;line-height:1.7">Websites, booking and custom software, and business app integrations by Throne Technology. Marketing with our partner Black Collar.</p></div>' +
-    '<nav aria-label="Footer"><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Throne Technology</h2><ul class="mt-4 space-y-2"><li><a class="brand-nav-link" href="/services">Services</a></li><li><a class="brand-nav-link" href="/#projects">Work</a></li><li><a class="brand-nav-link" href="' +
+    '<nav aria-label="Footer"><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Throne Technology</h2><ul class="mt-4 space-y-2"><li><a class="brand-nav-link" href="/services">Services</a></li><li><a class="brand-nav-link" href="/projects">Projects</a></li><li><a class="brand-nav-link" href="' +
     INTERNAL_BOOKING_PATH +
     '?ref=footer">Schedule a Conversation</a></li></ul></nav>' +
     '<nav aria-label="Service pages"><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">What we do</h2><ul class="mt-4 space-y-2">' +
     SERVICES.map((s) => '<li><a class="brand-nav-link" href="' + servicePath(s.slug) + '">' + esc(s.navLabel) + "</a></li>").join("") +
     "</ul></nav>" +
-    '<div><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Blog</h2><ul class="mt-4 space-y-2"><li><a class="brand-nav-link" href="' +
+    '<div><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Resources</h2><ul class="mt-4 space-y-2"><li><a class="brand-nav-link" href="/tools/shopify-app-cost-calculator">Shopify app cost calculator</a></li><li><a class="brand-nav-link" href="' +
     BLOG_ORIGIN +
-    '/">Latest articles</a></li></ul></div>' +
+    '/">Throne Technology blog</a></li></ul></div>' +
     "</div>" +
     '<div class="max-w-6xl mx-auto py-6 text-sm" style="color:rgba(243,243,245,0.6);border-top:1px solid rgba(243,243,245,0.08)">© ' +
     year +
@@ -221,6 +222,9 @@ function serviceBody(s) {
       s.intro.map((p) => '<p class="mt-5" style="color:#cbced4;line-height:1.75;font-size:1.05rem">' + esc(p) + "</p>").join("") +
       '<div class="mt-7">' + bookingLink("service-" + s.slug + "-top", "Book a free 15-minute call") + "</div>" +
       sections +
+      ((s.slug === "business-app-integrations" || s.slug === "booking-custom-software")
+        ? '<p class="mt-8" style="' + bodyP + '">Comparing subscriptions with a custom build? <a href="/tools/shopify-app-cost-calculator" class="underline" style="color:#F0D060">Use the Shopify app cost calculator</a>.</p>'
+        : "") +
       articles +
       bookingBlock("service-" + s.slug) +
       others +
@@ -297,20 +301,149 @@ for (const s of SERVICES) {
 
 // Existing path routes that were served the homepage HTML (and so pointed
 // search engines at the homepage canonical). Each now gets its own head.
+// Shared content for dedicated public pages.
+const P = await loadTs("src/config/publicPages.ts", "publicPages");
+const C = await loadTs("src/utils/shopifyCalculator.ts", "shopifyCalculator");
+
+const textLink = (href, label) =>
+  '<a href="' + esc(href) + '" class="underline" style="color:#F0D060;line-height:1.6">' + esc(label) + "</a>";
+const para = (text, cls = "mt-4") => '<p class="' + cls + '" style="' + bodyP + '">' + esc(text) + "</p>";
+const staticCard = "background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.18)";
+
+function staticSections(sections) {
+  return sections.map((s) => {
+    let out = '<section class="mt-12">' + h2(s.heading);
+    for (const p of s.paragraphs || []) out += para(p);
+    if (s.bullets) {
+      const tag = s.ordered ? "ol" : "ul";
+      out += "<" + tag + ' class="' + (s.ordered ? "list-decimal" : "list-disc") +
+        ' mt-4 pl-6 space-y-2" style="' + bodyP + '">' +
+        s.bullets.map((b) => "<li>" + esc(b) + "</li>").join("") + "</" + tag + ">";
+    }
+    if (s.links) out += '<ul class="mt-4 space-y-2">' +
+      s.links.map((l) => "<li>" + textLink(l.href, l.label) + "</li>").join("") + "</ul>";
+    return out + "</section>";
+  }).join("");
+}
+
+function staticPage(meta, intro, content) {
+  return shell(
+    '<div class="px-4 pt-12 pb-8 md:pt-16"><div class="max-w-5xl mx-auto">' +
+    '<nav aria-label="Breadcrumb" style="font-size:0.85rem;color:#cbced4"><a class="brand-nav-link" href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">' +
+    esc(meta.crumb) + "</span></nav>" +
+    '<h1 class="font-display mt-6" style="font-size:clamp(2.1rem, 5vw, 3.4rem);line-height:1.1">' + esc(meta.h1) + "</h1>" +
+    intro.map((p) => para(p, "mt-5 max-w-3xl")).join("") +
+    content + "</div></div>",
+  );
+}
+
+function finalCall(heading) {
+  return '<section class="mt-14 p-6 sm:p-8 rounded-2xl" style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.22)">' +
+    h2(heading) + '<div class="mt-5"><a class="brand-btn" href="/appointments">Book a free 15-minute call</a></div>' +
+    partnerNote + "</section>";
+}
+
+function calculatorBody() {
+  const input = C.exampleInput();
+  const c = C.calculate(input);
+  if (!c.ok) throw new Error("prerender: invalid calculator example");
+  const r = c.result;
+  const money = (n) => esc(C.formatUsd(n));
+  const items = input.apps.map((a) => a.name + ": " + C.formatUsd(Number(a.cost)) + " per month");
+  items.push(
+    "One-time custom build cost (example): " + C.formatUsd(Number(input.buildCost)),
+    "Monthly maintenance and hosting (example): " + C.formatUsd(Number(input.maintenance)),
+    "Comparison period (example): " + input.horizon + " months",
+  );
+  const rows = r.cumulative.map((row) =>
+    '<tr style="border-top:1px solid rgba(243,243,245,0.1)"><th scope="row" class="p-3 text-left">' + row.month +
+    '</th><td class="p-3">' + money(row.apps) + '</td><td class="p-3">' + money(row.custom) +
+    '</td><td class="p-3">' + money(row.difference) + "</td></tr>",
+  ).join("");
+  const diff = r.totals.difference;
+  return staticPage(P.CALCULATOR_META, [P.CALCULATOR_INTRO],
+    '<p class="mt-4" style="' + bodyP + '">Prefer to read the background first? See ' + textLink(P.SHOPIFY_ARTICLE, P.SHOPIFY_ARTICLE_TITLE) + ".</p>" +
+    '<div class="mt-8 p-4 sm:p-5 rounded-2xl" style="' + staticCard + '">' + para(P.EXAMPLE_NOTICE, "") + "</div>" +
+    '<section class="mt-8 p-4 sm:p-6 rounded-2xl" style="' + staticCard + '">' + h2("Enter your costs") +
+    para("Enable JavaScript to add or remove Shopify app subscriptions and enter your own custom build cost, monthly maintenance and hosting, and comparison period.") +
+    '<h3 class="font-display mt-6" style="font-size:1.35rem">Example values only</h3>' +
+    '<ul class="mt-4 list-disc pl-6 space-y-2" style="' + bodyP + '">' + items.map((i) => "<li>" + esc(i) + "</li>").join("") + "</ul></section>" +
+    '<section class="mt-10">' + h2("Estimated comparison for the example values") +
+    '<dl class="mt-5 grid gap-4 grid-cols-1 sm:grid-cols-2 lg:grid-cols-4">' +
+    [
+      ["Total monthly app spend", C.formatUsd(r.monthlyApps)],
+      ["Total annual app spend", C.formatUsd(r.annualApps)],
+      ["Monthly savings", C.formatUsd(r.monthlySavings)],
+      ["Break-even month", C.breakEvenText(r)],
+    ].map(([k, v]) => '<div class="p-4 rounded-2xl" style="' + staticCard + '"><dt style="color:#cbced4;font-size:0.88rem">' + esc(k) +
+      '</dt><dd class="font-display mt-2" style="color:#F0D060;font-size:1.65rem">' + esc(v) + "</dd></div>").join("") +
+    "</dl>" + para(C.breakEvenExplanation(r, input.horizon)) +
+    para("Over " + input.horizon + " months: " + C.formatUsd(r.totals.apps) + " for Shopify app subscriptions and " +
+      C.formatUsd(r.totals.custom) + " for the custom app. " +
+      (diff > 0 ? "The custom app costs an estimated " + C.formatUsd(diff) + " less." :
+        diff < 0 ? "The app subscriptions cost an estimated " + C.formatUsd(-diff) + " less." : "Both options cost the same.")) +
+    '<h3 class="font-display mt-10" style="font-size:1.4rem">Cumulative cost comparison</h3>' +
+    '<div class="mt-5 max-h-[28rem] overflow-auto rounded-xl" tabindex="0" role="region" aria-label="Cumulative cost table, scrollable" style="border:1px solid rgba(243,243,245,0.2)">' +
+    '<table class="w-full text-sm text-right" style="min-width:560px;border-collapse:collapse;color:#cbced4">' +
+    '<caption class="text-left p-3">Cumulative costs in USD by month for the example values. Positive differences mean the custom app costs less.</caption>' +
+    '<thead><tr><th scope="col" class="p-3 text-left">Month</th><th scope="col" class="p-3">Shopify app subscriptions</th><th scope="col" class="p-3">Custom app</th><th scope="col" class="p-3">Difference (apps − custom)</th></tr></thead>' +
+    "<tbody>" + rows + "</tbody></table></div></section>" +
+    '<section class="mt-12">' + h2("Assumptions used in this calculation") +
+    '<ul class="mt-4 list-disc pl-6 space-y-2" style="' + bodyP + '">' +
+    P.CALCULATOR_ASSUMPTIONS.map((a) => "<li>" + esc(a) + "</li>").join("") + "</ul>" +
+    para("Estimate only. " + P.CALCULATOR_DISCLAIMER, "mt-5") + "</section>" +
+    staticSections(P.CALCULATOR_GUIDE) + finalCall("Discuss your app costs on a free call"),
+  );
+}
+
+function headFor(meta) {
+  return withHead(template, { pagePath: meta.path, title: meta.title, description: meta.description });
+}
+
+write("appointments.html", withBody(
+  headFor(P.APPOINTMENTS_META),
+  staticPage(P.APPOINTMENTS_META, [P.APPOINTMENTS_INTRO],
+    '<section id="contact" class="mt-8">' + h2("Schedule a Conversation") +
+    para("Enable JavaScript to load available appointment times and use the booking form.") + partnerNote + "</section>" +
+    '<div class="max-w-3xl">' + staticSections(P.APPOINTMENTS_AFTER) +
+    '<section class="mt-14 p-6 sm:p-8 rounded-2xl" style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.22)">' +
+    h2("Ready to choose a time?") + '<p class="mt-4" style="' + bodyP + '">Return to the calendar above, or ' +
+    textLink("/services", "browse all Throne Technology services") + " first.</p>" +
+    '<a href="#contact" class="brand-btn mt-5">Choose an appointment time</a></section></div>'),
+  breadcrumbLd([["Home", "/"], [P.APPOINTMENTS_META.crumb, "/appointments"]]),
+));
+
+write("projects.html", withBody(
+  headFor(P.PROJECTS_META),
+  staticPage(P.PROJECTS_META, P.PROJECTS_INTRO,
+    '<section id="projects" class="mt-12">' + h2("Published projects") +
+    para("Enable JavaScript to view the current list of published projects from Throne Technology's portfolio.") + "</section>" +
+    '<div class="max-w-3xl">' + staticSections(P.PROJECTS_AFTER) + finalCall("Discuss a project of your own") + "</div>"),
+  breadcrumbLd([["Home", "/"], [P.PROJECTS_META.crumb, "/projects"]]),
+));
+
+write("tools/shopify-app-cost-calculator.html", withBody(
+  headFor(P.CALCULATOR_META),
+  calculatorBody(),
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebApplication",
+        name: "Shopify App Cost Calculator",
+        description: P.CALCULATOR_META.description,
+        url: SITE + P.CALCULATOR_PATH,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Any",
+        inLanguage: "en",
+        publisher: { "@type": "Organization", name: "Throne Technology", url: SITE + "/" },
+      },
+      breadcrumbLd([["Home", "/"], [P.CALCULATOR_META.crumb, P.CALCULATOR_PATH]]),
+    ],
+  },
+));
+
 const headOnly = [
-  {
-    file: "appointments.html",
-    pagePath: "/appointments",
-    title: "Book a Free 15-Minute Call | Throne Technology",
-    description:
-      "Pick a time for a free 15-minute call with Throne Technology to see what would bring your business more bookings: your website, software or marketing.",
-  },
-  {
-    file: "projects.html",
-    pagePath: "/projects",
-    title: "Our Work | Throne Technology",
-    description: "Websites, apps and software built by Throne Technology.",
-  },
   {
     file: "privacy.html",
     pagePath: "/privacy",
@@ -326,19 +459,33 @@ const headOnly = [
 ];
 for (const h of headOnly) write(h.file, withHead(template, h));
 
-// Homepage: list the service pages in the noscript fallback.
-{
-  const home = path.join(dist, "index.html");
-  let html = readFileSync(home, "utf8");
-  if (!html.includes('href="/services"')) {
-    html = html.replace(
-      "</noscript>",
-      '<p>Services: <a href="/services">all services</a>' +
-        SERVICES.map((s) => ', <a href="' + servicePath(s.slug) + '">' + esc(s.navLabel) + "</a>").join("") +
-        '.</p>\n    </noscript>',
-    );
-    writeFileSync(home, html);
-  }
+// Homepage: render readable content and links into the initial HTML.
+function homeBody() {
+  return shell(
+    '<section aria-labelledby="hero-title" class="px-4 pt-14 pb-6 md:pt-20 md:pb-10"><div class="max-w-6xl mx-auto">' +
+    '<h1 id="hero-title" class="font-display mt-3 max-w-3xl" style="color:#f3f3f5;font-size:clamp(2.25rem, 5.5vw, 4rem);line-height:1.08">' +
+    'Websites and custom software, <em style="color:#D4AF37;font-style:italic">built around your business.</em></h1>' +
+    para("Tell us what you're trying to accomplish and we'll talk through the options. Pick a time below to schedule a conversation.", "mt-5 max-w-2xl") +
+    '<div class="mt-8 flex flex-wrap gap-3">' + bookingLink("home-hero", "Schedule a Conversation") +
+    '<a href="#projects" class="brand-btn-ghost">See our work</a></div>' + partnerNote + "</div></section>" +
+    '<section id="services" class="pt-12 pb-6 md:pt-14 md:pb-8 px-4"><div class="max-w-6xl mx-auto">' +
+    h2("Our Services") + para("Websites, booking and custom software, business app integrations, and marketing with our partner Black Collar.") +
+    '<div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">' +
+    SERVICES.map((s) => '<a href="' + servicePath(s.slug) + '" class="block h-full p-5 rounded-2xl" style="' + staticCard + '">' +
+      '<span class="font-display block" style="color:#f3f3f5;font-size:1.25rem">' + esc(s.navLabel) + "</span>" +
+      '<span class="block mt-2" style="color:#cbced4;font-size:0.87rem;line-height:1.6">' + esc(SERVICES_INDEX.summaries[s.slug]) + "</span></a>").join("") +
+    '</div><p class="mt-6">' + textLink("/services", "View all services") + "</p></div></section>" +
+    '<section id="projects" class="px-4 py-10"><div class="max-w-6xl mx-auto">' + h2("Client Work") +
+    '<p class="mt-4">' + textLink("/projects", "View all Throne Technology projects") + "</p></div></section>" +
+    '<section aria-labelledby="home-resources-title" class="px-4 pb-10"><div class="max-w-6xl mx-auto">' +
+    h2("Explore more from Throne Technology", "home-resources-title") +
+    '<div class="mt-8 grid gap-4 md:grid-cols-3">' +
+    P.HOME_EXPLORE.map((item) => '<div class="p-5 rounded-2xl" style="' + staticCard + '"><h3 class="font-display" style="font-size:1.25rem">' +
+      esc(item.title) + "</h3>" + para(item.text, "mt-2") + '<p class="mt-4">' + textLink(item.href, item.label) + "</p></div>").join("") +
+    "</div></div></section>",
+  );
 }
+
+write("index.html", withBody(readFileSync(path.join(dist, "index.html"), "utf8"), homeBody()));
 
 rmSync(path.join(root, "node_modules", ".prerender"), { recursive: true, force: true });

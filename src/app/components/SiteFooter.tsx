@@ -1,6 +1,7 @@
 import { ThroneIcon } from "./ThroneIcon";
 import { BLOG_URL, bookingHref } from "../../config/site";
 import { SERVICES, SERVICES_INDEX_PATH, servicePath } from "../../config/services";
+import { CALCULATOR_PATH } from "../../config/publicPages";
 
 export function SiteFooter() {
   const year = new Date().getFullYear();
@@ -24,7 +25,7 @@ export function SiteFooter() {
           </h2>
           <ul className="mt-4 space-y-2">
             <li><a className="brand-nav-link" href={SERVICES_INDEX_PATH}>Services</a></li>
-            <li><a className="brand-nav-link" href="/#projects">Work</a></li>
+            <li><a className="brand-nav-link" href="/projects">Projects</a></li>
             <li><a className="brand-nav-link" href={bookingHref("footer")}>Schedule a Conversation</a></li>
           </ul>
         </nav>
@@ -44,12 +45,13 @@ export function SiteFooter() {
           <h2
             style={{ color: "var(--brand-gold)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase" }}
           >
-            Blog
+            Resources
           </h2>
           <ul className="mt-4 space-y-2">
+            <li><a className="brand-nav-link" href={CALCULATOR_PATH}>Shopify app cost calculator</a></li>
             <li>
               <a className="brand-nav-link" href={BLOG_URL} target="_blank" rel="noopener">
-                Latest articles
+                Throne Technology blog
               </a>
             </li>
           </ul>

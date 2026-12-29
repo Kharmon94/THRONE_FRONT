@@ -263,6 +263,12 @@ export function Projects() {
           </div>
         )}
 
+        <p className="text-center mt-8">
+          <a href="/projects" className="underline" style={{ color: "var(--brand-gold-lt)" }}>
+            View all Throne Technology projects
+          </a>
+        </p>
+
         <div className="flex justify-center mt-10 md:mt-12">
           <motion.button
             type="button"

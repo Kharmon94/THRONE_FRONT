@@ -3,6 +3,14 @@
   "trailingSlash": false,
   "rewrites": [
     {
+      "source": "/tools/shopify-app-cost-calculator",
+      "destination": "/tools/shopify-app-cost-calculator.html"
+    },
+    {
+      "source": "/tools/shopify-app-cost-calculator/",
+      "destination": "/tools/shopify-app-cost-calculator.html"
+    },
+    {
       "source": "/appointments",
       "destination": "/appointments.html"
     },

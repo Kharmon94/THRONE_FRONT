@@ -14,6 +14,9 @@ import { AdminProjects } from "./components/admin/AdminProjects";
 import { AdminAppointments } from "./components/admin/AdminAppointments";
 import { RescheduleBooking } from "./components/RescheduleBooking";
 import { canViewAdmin } from "../utils/permissions";
+import { ShopifyAppCostCalculatorPage } from "./pages/ShopifyAppCostCalculatorPage";
+import { CALCULATOR_PATH } from "../config/publicPages";
+import { useRouteMetadata } from "../hooks/useRouteMetadata";
 
 export type Page = "home" | "admin-login" | "admin" | "reschedule";
 export type AdminSubPage = "projects" | "appointments";
@@ -103,6 +106,7 @@ function AppContent() {
 const currentPath = () => window.location.pathname.replace(/\/+$/, "");
 
 export default function App() {
+  useRouteMetadata();
   useEffect(() => {
     captureBookingSource();
   }, []);
@@ -120,6 +124,13 @@ export default function App() {
     return (
       <MotionConfig reducedMotion="user">
         <ServicePage service={service} />
+      </MotionConfig>
+    );
+  }
+  if (path === CALCULATOR_PATH) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <ShopifyAppCostCalculatorPage />
       </MotionConfig>
     );
   }

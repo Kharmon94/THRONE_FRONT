@@ -7,10 +7,7 @@ import { SERVICES, servicePath } from "../../config/services";
 
 // On the homepage, section links stay in-page (#...). On other pages (service
 // pages) they point back to the homepage section.
-const isHome = () => {
-  const p = window.location.pathname.replace(/\/+$/, "");
-  return p === "" || p === "/appointments" || p === "/projects";
-};
+const isHome = () => window.location.pathname.replace(/\/+$/, "") === "";
 const sectionHref = (hash: string) => (isHome() ? hash : "/" + hash);
 
 // Short labels so all four service pages fit on one line in the desktop bar.
@@ -22,7 +19,7 @@ const NAV_SHORT: Record<string, string> = {
 const NAV = [
   { href: "#services", label: "Services" },
   ...SERVICES.map((s) => ({ href: servicePath(s.slug), label: s.navLabel, service: true })),
-  { href: "#projects", label: "Work" },
+  { href: "/projects", label: "Work" },
 ];
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
@@ -207,7 +204,7 @@ export function SiteHeader() {
               {NAV_SHORT[s.slug] || s.navLabel}
             </a>
           ))}
-          <a href={sectionHref("#projects")} className="brand-nav-link">
+          <a href="/projects" className="brand-nav-link">
             Work
           </a>
           <a href={BLOG_URL} className="brand-nav-link" target="_blank" rel="noopener">
