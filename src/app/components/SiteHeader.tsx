@@ -14,6 +14,7 @@ const sectionHref = (hash: string) => (isHome() ? hash : "/" + hash);
 const NAV_SHORT: Record<string, string> = {
   "booking-custom-software": "Booking & software",
   "business-app-integrations": "Integrations",
+  "ai-consulting-automation": "AI Automation",
 };
 
 const NAV = [

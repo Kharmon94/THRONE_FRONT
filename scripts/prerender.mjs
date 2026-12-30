@@ -115,7 +115,7 @@ const partnerNote =
   esc(BOOKING_OFFER_LINE) +
   "</p></div>";
 
-const SHORT = { "booking-custom-software": "Booking & software", "business-app-integrations": "Integrations" };
+const SHORT = { "booking-custom-software": "Booking & software", "business-app-integrations": "Integrations", "ai-consulting-automation": "AI Automation" };
 
 function header() {
   const links = [
@@ -189,6 +189,31 @@ function shell(main) {
   );
 }
 
+const richP = (parts) =>
+  '<p class="mt-4" style="' + bodyP + '">' +
+  parts.map((part) => typeof part === "string"
+    ? esc(part)
+    : '<a href="' + esc(part.href) + '" class="underline" style="color:#F0D060;overflow-wrap:anywhere' + (part.href.startsWith("tel:") ? ";white-space:nowrap" : "") + '">' + esc(part.label) + "</a>",
+  ).join("") + "</p>";
+
+const infoCards = (cards, twoColumns) =>
+  '<div class="mt-6 grid gap-4' + (twoColumns ? " sm:grid-cols-2" : "") + '">' +
+  cards.map(([heading, text]) =>
+    '<div class="p-5 sm:p-6 rounded-2xl" style="background:rgba(255,255,255,0.03);border:1px solid rgba(212,175,55,0.18)">' +
+    '<h3 class="font-display" style="font-size:1.35rem;color:#f3f3f5;line-height:1.25">' + esc(heading) + "</h3>" +
+    '<p class="mt-3" style="' + bodyP + '">' + esc(text) + "</p></div>",
+  ).join("") + "</div>";
+
+function customBookingBlock(cta, ref) {
+  return (
+    '<section aria-labelledby="service-booking-title" class="mt-14 p-6 sm:p-8 rounded-2xl" style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.22)">' +
+    h2(cta.heading, "service-booking-title") +
+    cta.paragraphs.map(richP).join("") +
+    '<div class="mt-5">' + bookingLink(ref, cta.label) + "</div>" +
+    "</section>"
+  );
+}
+
 function serviceBody(s) {
   const crumb =
     '<nav aria-label="Breadcrumb" style="font-size:0.85rem;color:#cbced4"><a class="brand-nav-link" href="/">Home</a> <span aria-hidden="true">/</span> <a class="brand-nav-link" href="/services">Services</a> <span aria-hidden="true">/</span> <span aria-current="page">' +
@@ -199,7 +224,19 @@ function serviceBody(s) {
       let out = '<section class="mt-12">' + h2(sec.heading);
       for (const p of sec.paragraphs || []) out += '<p class="mt-4" style="' + bodyP + '">' + esc(p) + "</p>";
       if (sec.bullets) out += '<ul class="mt-4 list-disc pl-6 space-y-2" style="' + bodyP + '">' + sec.bullets.map((b) => "<li>" + esc(b) + "</li>").join("") + "</ul>";
-      return out + "</section>";
+      if (sec.items) {
+        const tag = sec.ordered ? "ol" : "ul";
+        out += "<" + tag + ' class="' + (sec.ordered ? "list-decimal" : "list-disc") + ' mt-4 pl-6 space-y-2" style="' + bodyP + '">' +
+          sec.items.map((i) => '<li><strong style="color:#f3f3f5;font-weight:600">' + esc(i.lead) + "</strong> " + esc(i.text) + "</li>").join("") +
+          "</" + tag + ">";
+      }
+      for (const p of sec.closing || []) out += '<p class="mt-4" style="' + bodyP + '">' + esc(p) + "</p>";
+      if (sec.subsections) out += infoCards(sec.subsections.map((x) => [x.heading, x.description]), true);
+      if (sec.faqs) out += infoCards(sec.faqs.map((f) => [f.question, f.answer]));
+      if (sec.links) out += '<ul class="mt-4 space-y-2">' +
+        sec.links.map((l) => '<li><a href="' + esc(l.href) + '" class="underline" style="color:#F0D060;line-height:1.6">' + esc(l.label) + "</a></li>").join("") +
+        "</ul>";
+      return out + "</section>" + (sec.after ? richP(sec.after) : "");
     })
     .join("");
   const articles = s.articles.length
@@ -220,14 +257,15 @@ function serviceBody(s) {
       '<p class="mt-6" style="color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">' + esc(s.eyebrow) + "</p>" +
       '<h1 class="font-display mt-3" style="font-size:clamp(2.1rem, 5vw, 3.4rem);line-height:1.1">' + esc(s.h1) + "</h1>" +
       s.intro.map((p) => '<p class="mt-5" style="color:#cbced4;line-height:1.75;font-size:1.05rem">' + esc(p) + "</p>").join("") +
-      '<div class="mt-7">' + bookingLink("service-" + s.slug + "-top", "Book a free 15-minute call") + "</div>" +
+      '<div class="mt-7">' + bookingLink("service-" + s.slug + "-top", s.finalCta ? s.finalCta.label : "Book a free 15-minute call") + "</div>" +
       sections +
       ((s.slug === "business-app-integrations" || s.slug === "booking-custom-software")
         ? '<p class="mt-8" style="' + bodyP + '">Comparing subscriptions with a custom build? <a href="/tools/shopify-app-cost-calculator" class="underline" style="color:#F0D060">Use the Shopify app cost calculator</a>.</p>'
         : "") +
       articles +
-      bookingBlock("service-" + s.slug) +
-      others +
+      (s.finalCta
+        ? others + customBookingBlock(s.finalCta, "service-" + s.slug)
+        : bookingBlock("service-" + s.slug) + others) +
       "</div></article>",
   );
 }
@@ -293,6 +331,38 @@ for (const s of SERVICES) {
       breadcrumbLd([["Home", "/"], ["Services", "/services"], [s.navLabel, p]]),
     ],
   };
+  if (s.schema) {
+    const [service, crumbs] = ld["@graph"];
+    const faqs = s.sections.flatMap((sec) => sec.faqs || []);
+    ld["@graph"] = [
+      {
+        "@type": service["@type"],
+        "@id": SITE + p + "#service",
+        ...service,
+        serviceType: s.schema.serviceType,
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: s.schema.catalogName,
+          itemListElement: s.sections.flatMap((sec) => sec.subsections || []).map((x) => ({
+            "@type": "Service",
+            name: x.catalogName || x.heading,
+            description: x.catalogDescription || x.description,
+          })),
+        },
+      },
+      ...(faqs.length
+        ? [{
+            "@type": "FAQPage",
+            mainEntity: faqs.map((f) => ({
+              "@type": "Question",
+              name: f.question,
+              acceptedAnswer: { "@type": "Answer", text: f.answer },
+            })),
+          }]
+        : []),
+      crumbs,
+    ];
+  }
   write(
     "services/" + s.slug + ".html",
     withBody(withHead(template, { pagePath: p, title: s.title, description: s.description }), serviceBody(s), ld),
@@ -469,8 +539,8 @@ function homeBody() {
     '<div class="mt-8 flex flex-wrap gap-3">' + bookingLink("home-hero", "Schedule a Conversation") +
     '<a href="#projects" class="brand-btn-ghost">See our work</a></div>' + partnerNote + "</div></section>" +
     '<section id="services" class="pt-12 pb-6 md:pt-14 md:pb-8 px-4"><div class="max-w-6xl mx-auto">' +
-    h2("Our Services") + para("Websites, booking and custom software, business app integrations, and marketing with our partner Black Collar.") +
-    '<div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">' +
+    h2("Our Services") + para("Websites, booking and custom software, business app integrations, AI consulting and automation, and marketing with our partner Black Collar.") +
+    '<div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">' +
     SERVICES.map((s) => '<a href="' + servicePath(s.slug) + '" class="block h-full p-5 rounded-2xl" style="' + staticCard + '">' +
       '<span class="font-display block" style="color:#f3f3f5;font-size:1.25rem">' + esc(s.navLabel) + "</span>" +
       '<span class="block mt-2" style="color:#cbced4;font-size:0.87rem;line-height:1.6">' + esc(SERVICES_INDEX.summaries[s.slug]) + "</span></a>").join("") +

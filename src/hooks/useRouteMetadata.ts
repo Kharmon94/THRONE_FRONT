@@ -36,9 +36,6 @@ function upsert(selector: string, tag: "meta" | "link", key: string, keyValue: s
 
 export function applyRouteMetadata(pathname: string) {
   const path = pathname.replace(/\/+$/, "") || "/";
-  // This service page is excluded from the current metadata changes.
-  if (path === "/services/ai-consulting-automation") return;
-
   const meta = pages.find((p) => p.path === path);
   if (!meta) {
     // Never let an unlisted route claim that it is the homepage.

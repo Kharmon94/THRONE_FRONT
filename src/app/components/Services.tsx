@@ -43,12 +43,12 @@ export function Services() {
             className="mt-4 max-w-xl mx-auto"
             style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-ui)", fontSize: "0.95rem" }}
           >
-            Websites, booking and custom software, business app integrations, and marketing with our partner Black Collar.
+            Websites, booking and custom software, business app integrations, AI consulting and automation, and marketing with our partner Black Collar.
           </p>
         </motion.div>
 
         {/* Service pages: crawlable pages for each core service. */}
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {SERVICES.map((s, i) => (
             <motion.div
               key={s.slug}

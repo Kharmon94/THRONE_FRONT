@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { ArrowRight } from "lucide-react";
+import { Fragment, useEffect } from "react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import { Background } from "../components/Background";
 import { SiteHeader } from "../components/SiteHeader";
 import { SiteFooter } from "../components/SiteFooter";
@@ -10,9 +10,11 @@ import {
   SERVICES_INDEX,
   SERVICES_INDEX_PATH,
   servicePath,
+  type ServiceFinalCta,
   type ServicePageContent,
+  type ServiceRichText,
 } from "../../config/services";
-import { SITE_URL } from "../../config/site";
+import { INTERNAL_BOOKING_PATH, SITE_URL } from "../../config/site";
 import { CALCULATOR_PATH } from "../../config/publicPages";
 
 // /services and /services/<slug>. The same content is written into static HTML
@@ -34,6 +36,60 @@ function setMeta(path: string, title: string, description: string) {
 
 const h2Style = { fontSize: "clamp(1.5rem, 3vw, 2rem)", color: "var(--brand-offwhite)", lineHeight: 1.2 } as const;
 const bodyStyle = { color: "var(--brand-muted)", lineHeight: 1.75, fontSize: "1rem" } as const;
+const h3Style = { fontSize: "1.35rem", color: "var(--brand-offwhite)", lineHeight: 1.25 } as const;
+const cardStyle = { background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.18)" } as const;
+
+function RichText({ parts }: { parts: ServiceRichText }) {
+  return (
+    <p className="mt-4" style={bodyStyle}>
+      {parts.map((part, i) =>
+        typeof part === "string" ? (
+          <Fragment key={i}>{part}</Fragment>
+        ) : (
+          <a key={i} href={part.href} className="underline" style={{ color: "var(--brand-gold-lt)", overflowWrap: "anywhere", whiteSpace: part.href.startsWith("tel:") ? "nowrap" : undefined }}>
+            {part.label}
+          </a>
+        ),
+      )}
+    </p>
+  );
+}
+
+function InfoCards({ cards, twoColumns }: { cards: { heading: string; text: string }[]; twoColumns?: boolean }) {
+  return (
+    <div className={twoColumns ? "mt-6 grid gap-4 sm:grid-cols-2" : "mt-6 grid gap-4"}>
+      {cards.map((card) => (
+        <div key={card.heading} className="p-5 sm:p-6 rounded-2xl" style={cardStyle}>
+          <h3 className="font-display" style={h3Style}>{card.heading}</h3>
+          <p className="mt-3" style={bodyStyle}>{card.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+/** Booking link that always opens the site's own calendar, matching the prerendered HTML. */
+function InternalBookingButton({ refTag, label }: { refTag: string; label: string }) {
+  return (
+    <a href={INTERNAL_BOOKING_PATH + "?ref=" + encodeURIComponent(refTag)} className="brand-btn">
+      <CalendarDays size={16} aria-hidden="true" className="shrink-0" /> {label}
+    </a>
+  );
+}
+
+function CustomBookingBlock({ cta, refTag }: { cta: ServiceFinalCta; refTag: string }) {
+  return (
+    <section aria-labelledby="service-booking-title" className="mt-14 p-6 sm:p-8 rounded-2xl" style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.22)" }}>
+      <h2 id="service-booking-title" className="font-display" style={h2Style}>
+        {cta.heading}
+      </h2>
+      {cta.paragraphs.map((parts, i) => <RichText key={i} parts={parts} />)}
+      <div className="mt-5">
+        <InternalBookingButton refTag={refTag} label={cta.label} />
+      </div>
+    </section>
+  );
+}
 
 function PageShell({ children }: { children: React.ReactNode }) {
   return (
@@ -109,22 +165,59 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
             <p key={i} className="mt-5" style={{ ...bodyStyle, fontSize: "1.05rem" }}>{p}</p>
           ))}
           <div className="mt-7">
-            <BookingButton refTag={"service-" + service.slug + "-top"} />
+            {service.finalCta ? (
+              <InternalBookingButton refTag={"service-" + service.slug + "-top"} label={service.finalCta.label} />
+            ) : (
+              <BookingButton refTag={"service-" + service.slug + "-top"} />
+            )}
           </div>
 
-          {service.sections.map((section) => (
-            <section key={section.heading} className="mt-12">
-              <h2 className="font-display" style={h2Style}>{section.heading}</h2>
-              {section.paragraphs?.map((p, i) => (
-                <p key={i} className="mt-4" style={bodyStyle}>{p}</p>
-              ))}
-              {section.bullets && (
-                <ul className="mt-4 list-disc pl-6 space-y-2" style={bodyStyle}>
-                  {section.bullets.map((b) => <li key={b}>{b}</li>)}
-                </ul>
-              )}
-            </section>
-          ))}
+          {service.sections.map((section) => {
+            const List = section.ordered ? "ol" : "ul";
+            return (
+              <Fragment key={section.heading}>
+                <section className="mt-12">
+                  <h2 className="font-display" style={h2Style}>{section.heading}</h2>
+                  {section.paragraphs?.map((p, i) => (
+                    <p key={i} className="mt-4" style={bodyStyle}>{p}</p>
+                  ))}
+                  {section.bullets && (
+                    <ul className="mt-4 list-disc pl-6 space-y-2" style={bodyStyle}>
+                      {section.bullets.map((b) => <li key={b}>{b}</li>)}
+                    </ul>
+                  )}
+                  {section.items && (
+                    <List className={(section.ordered ? "list-decimal" : "list-disc") + " mt-4 pl-6 space-y-2"} style={bodyStyle}>
+                      {section.items.map((item) => (
+                        <li key={item.lead}>
+                          <strong style={{ color: "var(--brand-offwhite)", fontWeight: 600 }}>{item.lead}</strong> {item.text}
+                        </li>
+                      ))}
+                    </List>
+                  )}
+                  {section.closing?.map((p, i) => (
+                    <p key={i} className="mt-4" style={bodyStyle}>{p}</p>
+                  ))}
+                  {section.subsections && (
+                    <InfoCards twoColumns cards={section.subsections.map((s) => ({ heading: s.heading, text: s.description }))} />
+                  )}
+                  {section.faqs && <InfoCards cards={section.faqs.map((f) => ({ heading: f.question, text: f.answer }))} />}
+                  {section.links && (
+                    <ul className="mt-4 space-y-2">
+                      {section.links.map((l) => (
+                        <li key={l.href}>
+                          <a href={l.href} className="underline" style={{ color: "var(--brand-gold-lt)", lineHeight: 1.6 }}>
+                            {l.label}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </section>
+                {section.after && <RichText parts={section.after} />}
+              </Fragment>
+            );
+          })}
 
           {(service.slug === "business-app-integrations" || service.slug === "booking-custom-software") && (
             <p className="mt-8" style={bodyStyle}>
@@ -150,8 +243,17 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
             </section>
           )}
 
-          <BookingBlock refTag={"service-" + service.slug} />
-          <OtherServices current={service.slug} />
+          {service.finalCta ? (
+            <>
+              <OtherServices current={service.slug} />
+              <CustomBookingBlock cta={service.finalCta} refTag={"service-" + service.slug} />
+            </>
+          ) : (
+            <>
+              <BookingBlock refTag={"service-" + service.slug} />
+              <OtherServices current={service.slug} />
+            </>
+          )}
         </div>
       </article>
     </PageShell>

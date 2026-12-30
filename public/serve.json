@@ -75,6 +75,14 @@
       "destination": "/services/business-app-integrations.html"
     },
     {
+      "source": "/services/ai-consulting-automation",
+      "destination": "/services/ai-consulting-automation.html"
+    },
+    {
+      "source": "/services/ai-consulting-automation/",
+      "destination": "/services/ai-consulting-automation.html"
+    },
+    {
       "source": "/services/marketing",
       "destination": "/services/marketing.html"
     },
