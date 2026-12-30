@@ -115,28 +115,29 @@ const partnerNote =
   esc(BOOKING_OFFER_LINE) +
   "</p></div>";
 
-const SHORT = { "booking-custom-software": "Booking & software", "business-app-integrations": "Integrations", "ai-consulting-automation": "AI Automation" };
-
+// Mirrors the drawer navigation in SiteHeader.tsx. <details> keeps the links
+// crawlable and usable before (or without) JavaScript.
 function header() {
   const links = [
     ['/#services', "Services"],
-    ...SERVICES.map((s) => [servicePath(s.slug), SHORT[s.slug] || s.navLabel]),
+    ...SERVICES.map((s) => [servicePath(s.slug), s.navLabel]),
     ['/projects', "Work"],
     [BLOG_ORIGIN + "/", "Blog"],
   ]
-    .map(([href, label]) => '<a class="brand-nav-link' + (SERVICES.some((x) => servicePath(x.slug) === href) ? ' hidden xl:inline' : '') + '" style="white-space:nowrap" href="' + href + '">' + esc(label) + "</a>")
-    .join(" ");
+    .map(([href, label]) => '<a class="block py-4 brand-nav-link" style="border-bottom:1px solid rgba(212,175,55,0.14);font-size:1rem" href="' + href + '">' + esc(label) + "</a>")
+    .join("");
   return (
     '<header class="sticky top-0 z-40" style="background:rgba(3,2,19,0.86);border-bottom:1px solid rgba(212,175,55,0.12)">' +
     '<div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">' +
     '<a href="/" aria-label="Throne Tech home" class="flex items-center"><img src="/brand/throne-tech-avatar.svg" alt="" width="64" height="64" class="block shrink-0 w-14 h-14 md:w-16 md:h-16 rounded-[22%]" /></a>' +
-    '<nav aria-label="Primary" class="hidden md:flex items-center gap-5">' +
+    '<div class="flex items-center gap-4">' +
+    '<a class="brand-btn hidden md:inline-flex" style="white-space:nowrap" href="' + INTERNAL_BOOKING_PATH + '?ref=header">Schedule a Conversation</a>' +
+    '<details style="position:relative"><summary class="brand-btn-ghost" style="padding:8px 14px;cursor:pointer;list-style:none">Menu</summary>' +
+    '<nav aria-label="Primary" style="position:absolute;right:0;top:calc(100% + 12px);width:min(86vw,340px);max-height:calc(100dvh - 90px);overflow-y:auto;padding:12px 24px 24px;background:#030213;border:1px solid #D4AF37;border-radius:16px">' +
     links +
-    " " +
-    bookingLink("header", "Schedule a Conversation") +
-    "</nav>" +
-    '<a class="md:hidden brand-btn" href="' + INTERNAL_BOOKING_PATH + '?ref=header-menu">Book a call</a>' +
-    "</div></header>"
+    '<a class="brand-btn mt-8 w-full" href="' + INTERNAL_BOOKING_PATH + '?ref=header-menu">Schedule a Conversation</a>' +
+    "</nav></details>" +
+    "</div></div></header>"
   );
 }
 

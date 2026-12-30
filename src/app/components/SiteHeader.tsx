@@ -10,16 +10,10 @@ import { SERVICES, servicePath } from "../../config/services";
 const isHome = () => window.location.pathname.replace(/\/+$/, "") === "";
 const sectionHref = (hash: string) => (isHome() ? hash : "/" + hash);
 
-// Short labels so all four service pages fit on one line in the desktop bar.
-const NAV_SHORT: Record<string, string> = {
-  "booking-custom-software": "Booking & software",
-  "business-app-integrations": "Integrations",
-  "ai-consulting-automation": "AI Automation",
-};
-
+// Navigation lives in a drawer at every screen size.
 const NAV = [
   { href: "#services", label: "Services" },
-  ...SERVICES.map((s) => ({ href: servicePath(s.slug), label: s.navLabel, service: true })),
+  ...SERVICES.map((s) => ({ href: servicePath(s.slug), label: s.navLabel })),
   { href: "/projects", label: "Work" },
 ];
 
@@ -70,14 +64,8 @@ export function SiteHeader() {
     };
     document.addEventListener("keydown", onKey);
 
-    // Drawer is mobile-only; close it if the viewport grows to the desktop layout.
-    const mq = window.matchMedia("(min-width: 768px)");
-    const onMq = () => mq.matches && setOpen(false);
-    mq.addEventListener("change", onMq);
-
     return () => {
       document.removeEventListener("keydown", onKey);
-      mq.removeEventListener("change", onMq);
       html.style.overflow = prev.html;
       document.body.style.overflow = prev.body;
       const hash = pendingHash.current;
@@ -105,7 +93,7 @@ export function SiteHeader() {
   // Rendered in a portal: the sticky header uses backdrop-filter, which makes it the
   // containing block for position:fixed children and clipped the old drawer to 72px.
   const drawer = (
-    <div className="md:hidden">
+    <div>
       <div
         ref={backdropRef}
         className="mobile-drawer-backdrop"
@@ -137,7 +125,7 @@ export function SiteHeader() {
             Close <X size={14} aria-hidden="true" />
           </button>
         </div>
-        <nav aria-label="Mobile">
+        <nav aria-label="Primary">
           {NAV.map((item) => (
             <a
               key={item.href}
@@ -191,43 +179,24 @@ export function SiteHeader() {
           />
         </a>
 
-        <nav aria-label="Primary" className="hidden md:flex items-center gap-4 lg:gap-5">
-          <a href={sectionHref("#services")} className="brand-nav-link">
-            Services
-          </a>
-          {SERVICES.map((s) => (
-            <a
-              key={s.slug}
-              href={servicePath(s.slug)}
-              className="brand-nav-link hidden xl:inline"
-              style={{ whiteSpace: "nowrap" }}
-            >
-              {NAV_SHORT[s.slug] || s.navLabel}
-            </a>
-          ))}
-          <a href="/projects" className="brand-nav-link">
-            Work
-          </a>
-          <a href={BLOG_URL} className="brand-nav-link" target="_blank" rel="noopener">
-            Blog
-          </a>
-          <a href={bookingHref("header")} className="brand-btn" style={{ whiteSpace: "nowrap" }}>
+        <div className="flex items-center gap-4">
+          <a href={bookingHref("header")} className="brand-btn hidden md:inline-flex" style={{ whiteSpace: "nowrap" }}>
             <CalendarDays size={16} aria-hidden="true" /> Schedule a Conversation
           </a>
-        </nav>
 
-        <button
-          ref={menuBtnRef}
-          type="button"
-          className="md:hidden brand-btn-ghost"
-          style={{ padding: "8px 14px" }}
-          aria-expanded={open}
-          aria-controls="mobile-drawer"
-          aria-haspopup="dialog"
-          onClick={() => setOpen(true)}
-        >
-          <Menu size={18} aria-hidden="true" /> Menu
-        </button>
+          <button
+            ref={menuBtnRef}
+            type="button"
+            className="brand-btn-ghost"
+            style={{ padding: "8px 14px" }}
+            aria-expanded={open}
+            aria-controls="mobile-drawer"
+            aria-haspopup="dialog"
+            onClick={() => setOpen(true)}
+          >
+            <Menu size={18} aria-hidden="true" /> Menu
+          </button>
+        </div>
       </div>
 
       {typeof document !== "undefined" && createPortal(drawer, document.body)}
