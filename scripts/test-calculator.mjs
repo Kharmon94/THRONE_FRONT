@@ -28,13 +28,15 @@ const input = (costs, buildCost = "100", maintenance = "", horizon = 12) => ({
 
 check("example values and cumulative costs", () => {
   const r = ok(exampleInput());
-  assert.equal(r.monthlyApps, 150);
-  assert.equal(r.annualApps, 1800);
-  assert.equal(r.monthlySavings, 120);
-  assert.equal(r.breakEvenMonth, 15);
+  assert.equal(r.monthlyApps, 400);
+  assert.equal(r.annualApps, 4800);
+  assert.equal(r.monthlySavings, 325);
+  assert.equal(r.breakEvenMonth, 19);
   assert.equal(r.cumulative.length, 37);
-  assert.deepEqual(r.cumulative[0], { month: 0, apps: 0, custom: 1800, difference: -1800 });
-  assert.deepEqual(r.totals, { month: 36, apps: 5400, custom: 2880, difference: 2520 });
+  assert.deepEqual(r.cumulative[0], { month: 0, apps: 0, custom: 6000, difference: -6000 });
+  assert.deepEqual(r.cumulative[18], { month: 18, apps: 7200, custom: 7350, difference: -150 });
+  assert.deepEqual(r.cumulative[19], { month: 19, apps: 7600, custom: 7425, difference: 175 });
+  assert.deepEqual(r.totals, { month: 36, apps: 14400, custom: 8700, difference: 5700 });
 });
 check("break-even rounds up to the first whole month", () => {
   const r = ok(input(["30"], "100"));

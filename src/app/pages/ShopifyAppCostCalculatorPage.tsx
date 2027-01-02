@@ -74,7 +74,7 @@ function CostChart({ result }: { result: CalculatorResult }) {
 
 export function ShopifyAppCostCalculatorPage() {
   const [input, setInput] = useState<CalculatorInput>(exampleInput);
-  const nextId = useRef(4);
+  const nextId = useRef(6);
   const [focus, setFocus] = useState<{ id: string } | null>(null);
   const [announcement, setAnnouncement] = useState("");
   const calculation = useMemo(() => calculate(input), [input]);
@@ -204,8 +204,8 @@ export function ShopifyAppCostCalculatorPage() {
 
         <fieldset className="mt-8 min-w-0">
           <legend className="font-display" style={{ fontSize: "1.35rem" }}>Custom app and comparison period</legend>
-          <div className="mt-4 grid gap-5 sm:grid-cols-3">
-            <div className="min-w-0">
+          <div className="mt-4 grid gap-x-5 gap-y-5 sm:grid-cols-3 sm:grid-rows-[auto_auto_auto] sm:gap-y-0">
+            <div className="min-w-0 grid sm:row-span-3 sm:grid-rows-subgrid">
               <label htmlFor="calc-build" style={labelStyle}>One-time custom build cost (USD)</label>
               <input
                 id="calc-build"
@@ -221,7 +221,7 @@ export function ShopifyAppCostCalculatorPage() {
               />
               <p id="calc-build-help" style={hintStyle}>Enter your own estimate or a figure from a quote you have received.</p>
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 grid sm:row-span-3 sm:grid-rows-subgrid">
               <label htmlFor="calc-maintenance" style={labelStyle}>Monthly maintenance and hosting (USD, optional)</label>
               <input
                 id="calc-maintenance"
@@ -236,7 +236,7 @@ export function ShopifyAppCostCalculatorPage() {
               />
               <p id="calc-maintenance-help" style={hintStyle}>Ongoing cost of the custom app. Leave blank to count it as $0.</p>
             </div>
-            <div className="min-w-0">
+            <div className="min-w-0 grid sm:row-span-3 sm:grid-rows-subgrid">
               <label htmlFor="calc-horizon" style={labelStyle}>Comparison period</label>
               <select
                 id="calc-horizon"

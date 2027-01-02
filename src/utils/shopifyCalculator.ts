@@ -39,17 +39,19 @@ export type Calculation =
   | { ok: false; errors: Record<string, string> };
 
 export const APP_BUILD_EXAMPLE = {
-  buildCost: "1800",
-  maintenance: "30",
+  buildCost: "6000",
+  maintenance: "75",
   horizon: 36 as Horizon,
 };
 
 export function exampleInput(): CalculatorInput {
   return {
     apps: [
-      { id: 1, name: "Example app 1", cost: "40" },
-      { id: 2, name: "Example app 2", cost: "60" },
-      { id: 3, name: "Example app 3", cost: "50" },
+      { id: 1, name: "Example app 1", cost: "120" },
+      { id: 2, name: "Example app 2", cost: "90" },
+      { id: 3, name: "Example app 3", cost: "80" },
+      { id: 4, name: "Example app 4", cost: "60" },
+      { id: 5, name: "Example app 5", cost: "50" },
     ],
     ...APP_BUILD_EXAMPLE,
   };
