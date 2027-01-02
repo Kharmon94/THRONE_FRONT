@@ -16,7 +16,8 @@ import { RescheduleBooking } from "./components/RescheduleBooking";
 import { canViewAdmin } from "../utils/permissions";
 import { ShopifyAppCostCalculatorPage } from "./pages/ShopifyAppCostCalculatorPage";
 import { CALCULATOR_PATH } from "../config/publicPages";
-import { LOCATIONS } from "../config/locations";
+import { LOCATIONS, type LocationPageContent } from "../config/locations";
+import { SERVICE_LOCATIONS } from "../config/serviceLocations";
 import { ABOUT_PATH } from "../config/about";
 import { LocationPage } from "./pages/LocationPage";
 import { AboutPage } from "./pages/AboutPage";
@@ -140,7 +141,7 @@ export default function App() {
       </MotionConfig>
     );
   }
-  const location = LOCATIONS.find((page) => page.path === path);
+  const location = [...LOCATIONS, ...SERVICE_LOCATIONS].find((page) => page.path === path) as LocationPageContent | undefined;
   if (location) {
     return (
       <MotionConfig reducedMotion="user">

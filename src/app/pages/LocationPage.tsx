@@ -6,13 +6,13 @@ import {
   pageCard,
   pageH2,
 } from "../components/PublicPageParts";
-import type { LocationFaq, LocationPageContent, LocationRichText } from "../../config/locations";
+import type { LocationFaq, LocationPageContent, LocationParagraph, LocationRichText } from "../../config/locations";
 
 const h3Style = { fontSize: "1.35rem", color: "var(--brand-offwhite)", lineHeight: 1.25 } as const;
 
-function RichParagraph({ parts }: { parts: LocationRichText }) {
+function RichInline({ parts }: { parts: LocationRichText }) {
   return (
-    <p className="mt-4" style={pageBody}>
+    <>
       {parts.map((part, i) =>
         typeof part === "string" ? (
           <Fragment key={i}>{part}</Fragment>
@@ -22,8 +22,21 @@ function RichParagraph({ parts }: { parts: LocationRichText }) {
           </a>
         ),
       )}
+    </>
+  );
+}
+
+function RichParagraph({ parts }: { parts: LocationRichText }) {
+  return (
+    <p className="mt-4" style={pageBody}>
+      <RichInline parts={parts} />
     </p>
   );
+}
+
+function Paragraph({ value }: { value: LocationParagraph }) {
+  if (typeof value === "string") return <p className="mt-4" style={pageBody}>{value}</p>;
+  return <RichParagraph parts={value} />;
 }
 
 function FaqCards({ faqs }: { faqs: LocationFaq[] }) {
@@ -36,15 +49,7 @@ function FaqCards({ faqs }: { faqs: LocationFaq[] }) {
             <p className="mt-3" style={pageBody}>{faq.answer}</p>
           ) : (
             <p className="mt-3" style={pageBody}>
-              {faq.answer.map((part, i) =>
-                typeof part === "string" ? (
-                  <Fragment key={i}>{part}</Fragment>
-                ) : (
-                  <a key={i} href={part.href} className="underline" style={{ color: "var(--brand-gold-lt)", overflowWrap: "anywhere" }}>
-                    {part.label}
-                  </a>
-                ),
-              )}
+              <RichInline parts={faq.answer} />
             </p>
           )}
         </div>
@@ -62,6 +67,12 @@ export function LocationPage({ page }: { page: LocationPageContent }) {
     <PublicPageShell>
       <nav aria-label="Breadcrumb" style={{ fontSize: "0.85rem", color: "var(--brand-muted)" }}>
         <a href="/" className="brand-nav-link">Home</a> <span aria-hidden="true">/</span>{" "}
+        {page.parent ? (
+          <>
+            <a href={page.parent.path} className="brand-nav-link">{page.parent.crumb}</a>{" "}
+            <span aria-hidden="true">/</span>{" "}
+          </>
+        ) : null}
         <span aria-current="page">{page.crumb}</span>
       </nav>
       <p className="mt-6" style={{ color: "var(--brand-gold)", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.15em" }}>
@@ -85,9 +96,7 @@ export function LocationPage({ page }: { page: LocationPageContent }) {
           <Fragment key={section.heading}>
             <section className="mt-12">
               <h2 className="font-display" style={pageH2}>{section.heading}</h2>
-              {section.paragraphs?.map((p) => (
-                <p key={p} className="mt-4" style={pageBody}>{p}</p>
-              ))}
+              {section.paragraphs?.map((p, i) => <Paragraph key={i} value={p} />)}
               {section.items && (
                 <List className={(section.ordered ? "list-decimal" : "list-disc") + " mt-4 pl-6 space-y-2"} style={pageBody}>
                   {section.items.map((item) => (
@@ -97,14 +106,12 @@ export function LocationPage({ page }: { page: LocationPageContent }) {
                       ) : (
                         <strong style={{ color: "var(--brand-offwhite)", fontWeight: 600 }}>{item.lead}</strong>
                       )}{" "}
-                      {item.text}
+                      {typeof item.text === "string" ? item.text : <RichInline parts={item.text} />}
                     </li>
                   ))}
                 </List>
               )}
-              {section.closing?.map((p) => (
-                <p key={p} className="mt-4" style={pageBody}>{p}</p>
-              ))}
+              {section.closing?.map((p, i) => <Paragraph key={i} value={p} />)}
               {section.subsections && (
                 <div className="mt-6 grid gap-4">
                   {section.subsections.map((sub) => (
@@ -124,6 +131,9 @@ export function LocationPage({ page }: { page: LocationPageContent }) {
 
       <section aria-labelledby="location-booking-title" className="mt-14 p-6 sm:p-8 rounded-2xl" style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.22)" }}>
         <h2 id="location-booking-title" className="font-display" style={pageH2}>Book a free 15-minute call</h2>
+        {page.partnerNote && (
+          <p className="mt-4" style={pageBody}>The free 15-minute call is run by our partner Black Collar.</p>
+        )}
         <div className="mt-5">
           <a href={"/appointments?ref=" + encodeURIComponent(page.bottomRef)} className="brand-btn">
             <CalendarDays size={16} aria-hidden="true" /> Book a free 15-minute call

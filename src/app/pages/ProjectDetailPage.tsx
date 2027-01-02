@@ -85,8 +85,8 @@ export function ProjectDetailPage({ project }: { project: CatalogProject }) {
 
       {project.storefront && project.storefront.length > 0 && (
         <section className="mt-12">
-          <h2 className="font-display" style={pageH2}>The storefront today</h2>
-          <p className="mt-4" style={pageBody}>The current public store:</p>
+          <h2 className="font-display" style={pageH2}>{project.currentSiteHeading || "The storefront today"}</h2>
+          <p className="mt-4" style={pageBody}>{project.currentSiteIntro || "The current public store:"}</p>
           <ul className="mt-4 list-disc pl-6 space-y-2" style={pageBody}>
             {project.storefront.map((item) => <li key={item}>{item}</li>)}
           </ul>

@@ -12,7 +12,8 @@ import { ProjectsPage } from "./ProjectsPage";
 import { LocationPage } from "./LocationPage";
 import { AboutPage } from "./AboutPage";
 import { ProjectDetailPage } from "./ProjectDetailPage";
-import { LOCATIONS } from "../../config/locations";
+import { LOCATIONS, type LocationPageContent } from "../../config/locations";
+import { SERVICE_LOCATIONS } from "../../config/serviceLocations";
 import { ABOUT_PATH } from "../../config/about";
 import { detailProjectBySlug } from "../../config/projects";
 
@@ -23,7 +24,7 @@ export function PublicSite() {
   const projectSlug = path.startsWith("/projects/") ? path.slice("/projects/".length) : "";
   const detailProject = projectSlug && !projectSlug.includes("/") ? detailProjectBySlug(projectSlug) : undefined;
   if (detailProject) return <ProjectDetailPage project={detailProject} />;
-  const location = LOCATIONS.find((page) => page.path === path);
+  const location = [...LOCATIONS, ...SERVICE_LOCATIONS].find((page) => page.path === path) as LocationPageContent | undefined;
   if (location) return <LocationPage page={location} />;
   if (path === ABOUT_PATH) return <AboutPage />;
 

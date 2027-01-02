@@ -10,6 +10,7 @@ import {
 } from "../config/publicPages";
 import { SERVICES, SERVICES_INDEX, SERVICES_INDEX_PATH, servicePath } from "../config/services";
 import { LOCATIONS } from "../config/locations";
+import { SERVICE_LOCATIONS } from "../config/serviceLocations";
 import { ABOUT_META } from "../config/about";
 import { PROJECTS_CATALOG, projectPath } from "../config/projects";
 
@@ -24,6 +25,7 @@ const pages: Meta[] = [
   { path: SERVICES_INDEX_PATH, title: SERVICES_INDEX.title, description: SERVICES_INDEX.description },
   ...SERVICES.map((s) => ({ path: servicePath(s.slug), title: s.title, description: s.description })),
   ...LOCATIONS.map((page) => ({ path: page.path, title: page.title, description: page.description })),
+  ...SERVICE_LOCATIONS.map((page) => ({ path: page.path, title: page.title, description: page.description })),
   ABOUT_META,
   ...PROJECTS_CATALOG.filter((project) => project.hasDetailPage).map((project) => ({
     path: projectPath(project.slug),

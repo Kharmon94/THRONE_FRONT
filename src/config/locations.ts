@@ -2,10 +2,12 @@
 
 export type LocationRichText = (string | { href: string; label: string })[];
 
+export type LocationParagraph = string | LocationRichText;
+
 export interface LocationItem {
   lead: string;
   href?: string;
-  text: string;
+  text: string | LocationRichText;
 }
 
 export interface LocationFaq {
@@ -15,10 +17,10 @@ export interface LocationFaq {
 
 export interface LocationSection {
   heading: string;
-  paragraphs?: string[];
+  paragraphs?: LocationParagraph[];
   items?: LocationItem[];
   ordered?: boolean;
-  closing?: string[];
+  closing?: LocationParagraph[];
   /** Rich paragraph rendered after the section body, used for inline links. */
   after?: LocationRichText;
   subsections?: { heading: string; description: string }[];
@@ -37,6 +39,12 @@ export interface LocationPageContent {
   bottomRef: string;
   sections: LocationSection[];
   areaServed: { "@type": string; name: string }[];
+  /** Parent location used in the visible breadcrumb and BreadcrumbList. */
+  parent?: { path: string; crumb: string };
+  serviceName?: string;
+  serviceType?: string;
+  /** One booking-block disclosure that Black Collar runs the first call. */
+  partnerNote?: boolean;
 }
 
 export const LOCATIONS: LocationPageContent[] = [
@@ -146,12 +154,28 @@ export const LOCATIONS: LocationPageContent[] = [
       {
         heading: "Long Island and regional work",
         paragraphs: [
-          "Our published portfolio includes Shopify storefronts such as Intuition 516 (a Long Island clothing brand built with Shopify Liquid, HTML, CSS and JavaScript), as well as full-stack React and Ruby on Rails web applications and SaaS tools.",
+          [
+            "Our published portfolio includes Shopify storefronts such as ",
+            { href: "/projects/intuition-516", label: "Intuition 516" },
+            " (a Long Island clothing brand built with Shopify Liquid, HTML, CSS and JavaScript), as well as full-stack React and Ruby on Rails web applications and SaaS tools.",
+          ],
         ],
         after: [
           "Explore our ",
           { href: "/projects", label: "Projects" },
-          " page to see recent builds.",
+          " page to see recent builds. For city work, see ",
+          { href: "/web-design-nyc", label: "web design in New York City" },
+          ".",
+        ],
+      },
+      {
+        heading: "Specialized services for Long Island businesses",
+        paragraphs: [
+          [
+            "Long Island retailers and clothing brands that need storefront work can review our ",
+            { href: "/shopify-developer-long-island", label: "Shopify developer on Long Island" },
+            " page for catalog, pickup and shipping considerations.",
+          ],
         ],
       },
       {
@@ -331,6 +355,31 @@ export const LOCATIONS: LocationPageContent[] = [
             lead: "Launch with full ownership:",
             text: "Your domain, hosting, repository, Shopify store and cloud accounts stay under your business's control.",
           },
+        ],
+      },
+      {
+        heading: "Specialized services for New York City businesses",
+        paragraphs: [
+          [
+            "Apparel and retail brands that sell mostly on phones can start with our ",
+            { href: "/shopify-developer-nyc", label: "Shopify developer in New York City" },
+            " page.",
+          ],
+          [
+            "Studios, venues and offices whose calendars do not fit a stock tool can review ",
+            { href: "/custom-booking-software-nyc", label: "custom booking software in New York City" },
+            ".",
+          ],
+          [
+            "Teams deciding where automation is useful can read about an ",
+            { href: "/ai-automation-consultant-nyc", label: "AI automation consultant in New York City" },
+            ", starting with the AI Workflow Map.",
+          ],
+        ],
+        after: [
+          "We also serve businesses on ",
+          { href: "/web-design-long-island", label: "Long Island" },
+          ", across Nassau and Suffolk counties.",
         ],
       },
       {

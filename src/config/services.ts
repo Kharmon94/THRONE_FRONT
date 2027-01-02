@@ -219,8 +219,10 @@ export const SERVICES: ServicePageContent[] = [
             "See our ",
             { href: "/projects", label: "Projects" },
             " page for published websites and storefronts, including ",
-            "Sour Audio",
-            " (record label e-commerce site) and ",
+            { href: "/projects/sour-audio", label: "Sour Audio" },
+            " (record label e-commerce site), ",
+            { href: "/projects/intuition-516", label: "Intuition 516" },
+            " (Shopify clothing storefront) and ",
             { href: "/projects/fruits-of-my-labor", label: "Fruits Of My Labor" },
             " (Shopify storefront for FOML NYC). Looking for regional details? Visit our ",
             { href: "/web-design-nyc", label: "New York City web design" },
@@ -354,7 +356,11 @@ export const SERVICES: ServicePageContent[] = [
           },
           {
             lead: "Intuition 516:",
-            text: "Shopify storefront for the Long Island-based Intuition 516 clothing brand, built with Liquid, HTML, CSS and JavaScript.",
+            text: [
+              "Shopify storefront for the Long Island-based ",
+              { href: "/projects/intuition-516", label: "Intuition 516" },
+              " clothing brand, built with Liquid, HTML, CSS and JavaScript.",
+            ],
           },
         ],
         after: [
@@ -596,9 +602,11 @@ export const SERVICES: ServicePageContent[] = [
             { href: "/projects", label: "Projects" },
             " page, including ",
             { href: "/projects/queens-avengers", label: "Queens Avengers" },
-            " (full-stack React, TypeScript and Ruby on Rails application) and ",
+            " (full-stack React, TypeScript and Ruby on Rails application), ",
             { href: "/projects/links", label: "Links" },
-            " (React and Rails link-campaign management SaaS for Black Collar Media Group).",
+            " (React and Rails link-campaign management SaaS for Black Collar Media Group) and ",
+            { href: "/projects/black-collar", label: "Black Collar" },
+            " (internal tools and customer-facing applications for Black Collar Media Group).",
           ],
         ],
       },
@@ -791,7 +799,7 @@ export const SERVICES: ServicePageContent[] = [
         paragraphs: [
           [
             "We have built internal tools, GoHighLevel integrations and customer-facing web applications for ",
-            "Black Collar",
+            { href: "/projects/black-collar", label: "Black Collar" },
             " and ",
             { href: "/projects/links", label: "Links" },
             ", plus Shopify storefronts on our ",
@@ -1013,6 +1021,18 @@ export const SERVICES: ServicePageContent[] = [
             answer:
               "Often, yes. Throne Technology also builds custom software, websites and business app integrations, and we can scope that work separately if your project needs it.",
           },
+        ],
+      },
+      {
+        heading: "Related work",
+        paragraphs: [
+          [
+            "Related published applications include ",
+            { href: "/projects/black-collar", label: "Black Collar" },
+            ", covering internal tools and customer-facing applications for Black Collar Media Group, and ",
+            { href: "/projects/links", label: "Links" },
+            ", a campaign-link application. These notes stay with the published project records and do not add claims about specific AI features.",
+          ],
         ],
       },
       {

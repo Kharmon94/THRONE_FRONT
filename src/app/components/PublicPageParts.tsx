@@ -4,6 +4,7 @@ import { SiteHeader } from "./SiteHeader";
 import { SiteFooter } from "./SiteFooter";
 import { BookingPartnerNote } from "./BookingCta";
 import type { CopySection, PageMeta } from "../../config/publicPages";
+import { AREAS_WE_SERVE } from "../../config/serviceLocations";
 
 export const pageBody: CSSProperties = { color: "var(--brand-muted)", lineHeight: 1.75, fontSize: "1rem" };
 export const pageH2: CSSProperties = { fontSize: "clamp(1.5rem, 3vw, 2rem)", color: "var(--brand-offwhite)", lineHeight: 1.2 };
@@ -80,6 +81,36 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
         );
       })}
     </>
+  );
+}
+
+export function AreasWeServe({ pageKey }: { pageKey: string }) {
+  const block = AREAS_WE_SERVE[pageKey];
+  if (!block) return null;
+  return (
+    <section id="areas-we-serve" className="mt-12">
+      <h2 className="font-display" style={pageH2}>Areas we serve</h2>
+      <p className="mt-4" style={pageBody}>{block.intro}</p>
+      <ul className="mt-4 space-y-2">
+        {block.links.map((link) => (
+          <li key={link.href}>
+            <a href={link.href} style={pageLink}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      {block.groups?.map((group) => (
+        <div key={group.heading} className="mt-6">
+          <h3 className="font-display" style={{ fontSize: "1.2rem", color: "var(--brand-offwhite)", lineHeight: 1.25 }}>{group.heading}</h3>
+          <ul className="mt-3 space-y-2">
+            {group.links.map((link) => (
+              <li key={link.href}>
+                <a href={link.href} style={pageLink}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </section>
   );
 }
 

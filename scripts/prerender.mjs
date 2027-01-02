@@ -46,6 +46,12 @@ const { SERVICES, SERVICES_INDEX, SERVICES_INDEX_PATH, BLOG_ORIGIN, servicePath 
 );
 const { PROJECTS_CATALOG, projectPath } = await loadTs("src/config/projects.ts", "projects");
 const {
+  SERVICE_LOCATIONS,
+  AREAS_WE_SERVE,
+  AREA_NAV_LINKS,
+  SERVICE_LOCATION_FOOTER_LINKS,
+} = await loadTs("src/config/serviceLocations.ts", "serviceLocations");
+const {
   BOOKING_PARTNER_LINE,
   BOOKING_OFFER_LINE,
   INTERNAL_BOOKING_PATH,
@@ -140,7 +146,9 @@ function header() {
       return '<a class="block py-4 brand-nav-link" style="border-bottom:1px solid rgba(212,175,55,0.14);font-size:1rem" href="' + href + '"' + (external ? ' target="_blank" rel="noopener"' : "") + ">" + esc(label) + "</a>";
     })
     .join("") +
-    SERVICES.map((s) => '<a class="block py-3 brand-nav-link" style="border-bottom:1px solid rgba(212,175,55,0.1);font-size:0.92rem;color:#cbced4" href="' + servicePath(s.slug) + '">' + esc(s.navLabel) + "</a>").join("");
+    SERVICES.map((s) => '<a class="block py-3 brand-nav-link" style="border-bottom:1px solid rgba(212,175,55,0.1);font-size:0.92rem;color:#cbced4" href="' + servicePath(s.slug) + '">' + esc(s.navLabel) + "</a>").join("") +
+    '<p class="pt-5 pb-2" style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Areas we serve</p>' +
+    AREA_NAV_LINKS.map((item) => '<a class="block py-3 brand-nav-link" style="border-bottom:1px solid rgba(212,175,55,0.1);font-size:0.92rem;color:#cbced4" href="' + item.href + '">' + esc(item.label) + "</a>").join("");
   return (
     '<header class="sticky top-0 z-40" style="background:rgba(3,2,19,0.86);border-bottom:1px solid rgba(212,175,55,0.12)">' +
     '<div class="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between gap-4">' +
@@ -171,7 +179,9 @@ function footer() {
     '<div><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Resources</h2><ul class="mt-4 space-y-2"><li><a class="brand-nav-link" href="/tools/shopify-app-cost-calculator">Shopify app cost calculator</a></li><li><a class="brand-nav-link" href="' +
     BLOG_ORIGIN +
     '/">Throne Technology blog</a></li></ul></div>' +
-    '<nav aria-label="Service areas"><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Service areas</h2><ul class="mt-4 space-y-2"><li><a class="brand-nav-link" href="/web-design-long-island">Long Island</a></li><li><a class="brand-nav-link" href="/web-design-nyc">New York City</a></li></ul></nav>' +
+    '<nav aria-label="Service areas"><h2 style="color:#D4AF37;font-size:0.72rem;font-weight:600;letter-spacing:0.16em;text-transform:uppercase">Service areas</h2><ul class="mt-4 space-y-2">' +
+    AREA_NAV_LINKS.concat(SERVICE_LOCATION_FOOTER_LINKS).map((item) => '<li><a class="brand-nav-link" href="' + item.href + '">' + esc(item.label) + "</a></li>").join("") +
+    "</ul></nav>" +
     "</div>" +
     '<div class="max-w-6xl mx-auto py-6 text-sm" style="color:rgba(243,243,245,0.6);border-top:1px solid rgba(243,243,245,0.08)">© ' +
     year +
@@ -285,6 +295,7 @@ function serviceBody(s) {
       .map((o) => '<li><a class="brand-nav-link" href="' + servicePath(o.slug) + '" style="opacity:1">' + esc(o.navLabel) + "</a></li>")
       .join("") +
     "</ul></nav>";
+  const areas = areasWeServeHtml(s.slug);
   return shell(
     '<article class="px-4 pt-12 pb-8 md:pt-16"><div class="max-w-3xl mx-auto">' +
       crumb +
@@ -295,10 +306,29 @@ function serviceBody(s) {
       sections +
       articles +
       (s.finalCta
-        ? others + customBookingBlock(s.finalCta, "service-" + s.slug)
-        : bookingBlock("service-" + s.slug) + others) +
+        ? others + areas + customBookingBlock(s.finalCta, "service-" + s.slug)
+        : areas + bookingBlock("service-" + s.slug) + others) +
       "</div></article>",
   );
+}
+
+function areasWeServeHtml(key) {
+  const block = AREAS_WE_SERVE[key];
+  if (!block) return "";
+  const areaLink = (href, label) =>
+    '<a href="' + esc(href) + '" class="underline" style="color:#F0D060;line-height:1.6">' + esc(label) + "</a>";
+  let out = '<section id="areas-we-serve" class="mt-12">' + h2("Areas we serve") +
+    '<p class="mt-4" style="' + bodyP + '">' + esc(block.intro) + "</p>" +
+    '<ul class="mt-4 space-y-2">' +
+    block.links.map((link) => "<li>" + areaLink(link.href, link.label) + "</li>").join("") +
+    "</ul>";
+  for (const group of block.groups || []) {
+    out += '<div class="mt-6"><h3 class="font-display" style="font-size:1.2rem;color:#f3f3f5;line-height:1.25">' + esc(group.heading) + "</h3>" +
+      '<ul class="mt-3 space-y-2">' +
+      group.links.map((link) => "<li>" + areaLink(link.href, link.label) + "</li>").join("") +
+      "</ul></div>";
+  }
+  return out + "</section>";
 }
 
 function indexBody() {
@@ -315,7 +345,7 @@ function indexBody() {
           '</p><p class="mt-4"><a href="' + servicePath(s.slug) + '" style="color:#F0D060;font-weight:600;font-size:0.9rem">Learn more</a></p></li>',
       ).join("") +
       "</ul>" +
-      '<div class="max-w-3xl">' + bookingBlock("services-index") + "</div>" +
+      '<div class="max-w-3xl">' + areasWeServeHtml("services") + bookingBlock("services-index") + "</div>" +
       "</div></div>",
   );
 }
@@ -576,8 +606,8 @@ function projectDetailBody(project) {
           "</ul></section>"
         : "") +
       (project.storefront && project.storefront.length
-        ? '<section class="mt-12">' + h2("The storefront today") +
-          para("The current public store:") +
+        ? '<section class="mt-12">' + h2(project.currentSiteHeading || "The storefront today") +
+          para(project.currentSiteIntro || "The current public store:") +
           '<ul class="mt-4 list-disc pl-6 space-y-2" style="' + bodyP + '">' +
           project.storefront.map((item) => "<li>" + esc(item) + "</li>").join("") +
           "</ul></section>"
@@ -599,21 +629,28 @@ function projectDetailBody(project) {
 function projectDetailLd(project) {
   const path = projectPath(project.slug);
   const work =
-    project.slug === "fruits-of-my-labor"
+    project.schemaType === "WebSite"
       ? {
           "@type": "WebSite",
           name: project.title,
           url: project.live,
           description: project.summary,
         }
-      : {
-          "@type": "SoftwareApplication",
-          name: project.title,
-          url: SITE + path,
-          description: project.summary,
-          applicationCategory: "BusinessApplication",
-          operatingSystem: "Web",
-        };
+      : project.schemaType === "CreativeWork"
+        ? {
+            "@type": "CreativeWork",
+            name: project.title,
+            url: SITE + path,
+            description: project.summary,
+          }
+        : {
+            "@type": "SoftwareApplication",
+            name: project.title,
+            url: SITE + path,
+            description: project.summary,
+            applicationCategory: "BusinessApplication",
+            operatingSystem: "Web",
+          };
   return {
     "@context": "https://schema.org",
     "@graph": [work, breadcrumbLd([["Home", "/"], ["Projects", "/projects"], [project.title, path]])],
@@ -761,10 +798,15 @@ const richHtml = (parts) =>
       (/^https:\/\//i.test(part.href) ? ' target="_blank" rel="noopener"' : "") + ">" + esc(part.label) + "</a>",
   ).join("");
 
+function locationParagraph(value) {
+  if (typeof value === "string") return para(value);
+  return '<p class="mt-4" style="' + bodyP + '">' + richHtml(value) + "</p>";
+}
+
 function locationBody(page) {
   const sections = page.sections.map((sec) => {
     let out = '<section class="mt-12">' + h2(sec.heading);
-    for (const p of sec.paragraphs || []) out += para(p);
+    for (const p of sec.paragraphs || []) out += locationParagraph(p);
     if (sec.items) {
       const tag = sec.ordered ? "ol" : "ul";
       out += "<" + tag + ' class="' + (sec.ordered ? "list-decimal" : "list-disc") + ' mt-4 pl-6 space-y-2" style="' + bodyP + '">' +
@@ -772,10 +814,11 @@ function locationBody(page) {
           const lead = item.href
             ? '<a href="' + esc(item.href) + '" class="underline" style="color:#F0D060;font-weight:600">' + esc(item.lead) + "</a>"
             : '<strong style="color:#f3f3f5;font-weight:600">' + esc(item.lead) + "</strong>";
-          return "<li>" + lead + " " + esc(item.text) + "</li>";
+          const text = typeof item.text === "string" ? esc(item.text) : richHtml(item.text);
+          return "<li>" + lead + " " + text + "</li>";
         }).join("") + "</" + tag + ">";
     }
-    for (const p of sec.closing || []) out += para(p);
+    for (const p of sec.closing || []) out += locationParagraph(p);
     if (sec.subsections) {
       out += '<div class="mt-6 grid gap-4">' + sec.subsections.map((sub) =>
         '<div class="p-5 sm:p-6 rounded-2xl" style="' + staticCard + '"><h3 class="font-display" style="font-size:1.35rem;color:#f3f3f5;line-height:1.25">' +
@@ -785,9 +828,12 @@ function locationBody(page) {
     if (sec.faqs) out += faqCards(sec.faqs);
     return out + "</section>" + (sec.after ? '<p class="mt-4" style="' + bodyP + '">' + richHtml(sec.after) + "</p>" : "");
   }).join("");
+  const crumb = page.parent
+    ? '<a class="brand-nav-link" href="' + esc(page.parent.path) + '">' + esc(page.parent.crumb) + '</a> <span aria-hidden="true">/</span> <span aria-current="page">' + esc(page.crumb) + "</span>"
+    : '<span aria-current="page">' + esc(page.crumb) + "</span>";
   return shell(
     '<div class="px-4 pt-12 pb-8 md:pt-16"><div class="max-w-3xl mx-auto">' +
-    '<nav aria-label="Breadcrumb" style="font-size:0.85rem;color:#cbced4"><a class="brand-nav-link" href="/">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">' + esc(page.crumb) + "</span></nav>" +
+    '<nav aria-label="Breadcrumb" style="font-size:0.85rem;color:#cbced4"><a class="brand-nav-link" href="/">Home</a> <span aria-hidden="true">/</span> ' + crumb + "</nav>" +
     '<p class="mt-6" style="color:#D4AF37;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.15em">' + esc(page.eyebrow) + "</p>" +
     '<h1 class="font-display mt-3" style="font-size:clamp(2.1rem, 5vw, 3.4rem);line-height:1.1">' + esc(page.h1) + "</h1>" +
     page.intro.map((p) => '<p class="mt-5" style="color:#cbced4;line-height:1.75;font-size:1.05rem">' + esc(p) + "</p>").join("") +
@@ -795,9 +841,48 @@ function locationBody(page) {
     sections +
     '<section aria-labelledby="location-booking-title" class="mt-14 p-6 sm:p-8 rounded-2xl" style="background:rgba(212,175,55,0.06);border:1px solid rgba(212,175,55,0.22)">' +
     h2("Book a free 15-minute call", "location-booking-title") +
+    (page.partnerNote ? para("The free 15-minute call is run by our partner Black Collar.") : "") +
     '<div class="mt-5">' + bookingLink(page.bottomRef, "Book a free 15-minute call") + "</div></section>" +
     "</div></div>",
   );
+}
+
+function locationLd(page) {
+  const faqs = page.sections.flatMap((sec) => sec.faqs || []);
+  const crumbs = page.parent
+    ? [["Home", "/"], [page.parent.crumb, page.parent.path], [page.crumb, page.path]]
+    : [["Home", "/"], [page.crumb, page.path]];
+  const graph = [
+    {
+      "@type": "ProfessionalService",
+      name: "Throne Technology",
+      url: SITE + page.path,
+      telephone: "+1-347-659-3024",
+      email: "admin@thronetechnology.com",
+      areaServed: page.areaServed,
+    },
+  ];
+  if (page.serviceName) {
+    graph.push({
+      "@type": "Service",
+      name: page.serviceName,
+      serviceType: page.serviceType || page.serviceName,
+      description: page.description,
+      url: SITE + page.path,
+      areaServed: page.areaServed,
+      provider: { "@type": "ProfessionalService", name: "Throne Technology", url: SITE + "/" },
+    });
+  }
+  graph.push(breadcrumbLd(crumbs));
+  graph.push({
+    "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({
+      "@type": "Question",
+      name: f.question,
+      acceptedAnswer: { "@type": "Answer", text: faqAnswerText(f.answer) },
+    })),
+  });
+  return { "@context": "https://schema.org", "@graph": graph };
 }
 
 function aboutBody() {
@@ -837,35 +922,13 @@ function aboutBody() {
   );
 }
 
-for (const page of LOC.LOCATIONS) {
-  const faqs = page.sections.flatMap((sec) => sec.faqs || []);
+for (const page of [...LOC.LOCATIONS, ...SERVICE_LOCATIONS]) {
   write(
     page.path.slice(1) + ".html",
     withBody(
       withHead(template, { pagePath: page.path, title: page.title, description: page.description }),
       locationBody(page),
-      {
-        "@context": "https://schema.org",
-        "@graph": [
-          {
-            "@type": "ProfessionalService",
-            name: "Throne Technology",
-            url: SITE + page.path,
-            telephone: "+1-347-659-3024",
-            email: "admin@thronetechnology.com",
-            areaServed: page.areaServed,
-          },
-          breadcrumbLd([["Home", "/"], [page.crumb, page.path]]),
-          {
-            "@type": "FAQPage",
-            mainEntity: faqs.map((f) => ({
-              "@type": "Question",
-              name: f.question,
-              acceptedAnswer: { "@type": "Answer", text: faqAnswerText(f.answer) },
-            })),
-          },
-        ],
-      },
+      locationLd(page),
     ),
   );
 }

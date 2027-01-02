@@ -11,6 +11,7 @@ import {
 } from "../../config/site";
 import { SERVICES, SERVICES_INDEX_PATH, servicePath } from "../../config/services";
 import { CALCULATOR_PATH } from "../../config/publicPages";
+import { AREA_NAV_LINKS, SERVICE_LOCATION_FOOTER_LINKS } from "../../config/serviceLocations";
 
 const heading = {
   color: "var(--brand-gold)",
@@ -75,8 +76,12 @@ export function SiteFooter() {
         <nav aria-label="Service areas">
           <h2 style={heading}>Service areas</h2>
           <ul className="mt-4 space-y-2">
-            <li><a className="brand-nav-link" href="/web-design-long-island">Long Island</a></li>
-            <li><a className="brand-nav-link" href="/web-design-nyc">New York City</a></li>
+            {AREA_NAV_LINKS.map((item) => (
+              <li key={item.href}><a className="brand-nav-link" href={item.href}>{item.label}</a></li>
+            ))}
+            {SERVICE_LOCATION_FOOTER_LINKS.map((item) => (
+              <li key={item.href}><a className="brand-nav-link" href={item.href}>{item.label}</a></li>
+            ))}
           </ul>
         </nav>
       </div>

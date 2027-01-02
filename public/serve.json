@@ -51,6 +51,30 @@
       "destination": "/projects/fruits-of-my-labor.html"
     },
     {
+      "source": "/projects/intuition-516",
+      "destination": "/projects/intuition-516.html"
+    },
+    {
+      "source": "/projects/intuition-516/",
+      "destination": "/projects/intuition-516.html"
+    },
+    {
+      "source": "/projects/black-collar",
+      "destination": "/projects/black-collar.html"
+    },
+    {
+      "source": "/projects/black-collar/",
+      "destination": "/projects/black-collar.html"
+    },
+    {
+      "source": "/projects/sour-audio",
+      "destination": "/projects/sour-audio.html"
+    },
+    {
+      "source": "/projects/sour-audio/",
+      "destination": "/projects/sour-audio.html"
+    },
+    {
       "source": "/newsletter",
       "destination": "/newsletter.html"
     },
@@ -145,6 +169,38 @@
     {
       "source": "/about/",
       "destination": "/about.html"
+    },
+    {
+      "source": "/shopify-developer-nyc",
+      "destination": "/shopify-developer-nyc.html"
+    },
+    {
+      "source": "/shopify-developer-nyc/",
+      "destination": "/shopify-developer-nyc.html"
+    },
+    {
+      "source": "/shopify-developer-long-island",
+      "destination": "/shopify-developer-long-island.html"
+    },
+    {
+      "source": "/shopify-developer-long-island/",
+      "destination": "/shopify-developer-long-island.html"
+    },
+    {
+      "source": "/custom-booking-software-nyc",
+      "destination": "/custom-booking-software-nyc.html"
+    },
+    {
+      "source": "/custom-booking-software-nyc/",
+      "destination": "/custom-booking-software-nyc.html"
+    },
+    {
+      "source": "/ai-automation-consultant-nyc",
+      "destination": "/ai-automation-consultant-nyc.html"
+    },
+    {
+      "source": "/ai-automation-consultant-nyc/",
+      "destination": "/ai-automation-consultant-nyc.html"
     }
   ],
   "headers": [

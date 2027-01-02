@@ -5,6 +5,7 @@ import { ThroneIcon } from "./ThroneIcon";
 import { BLOG_URL, bookingHref } from "../../config/site";
 import { SERVICES, SERVICES_INDEX_PATH, servicePath } from "../../config/services";
 import { CALCULATOR_PATH } from "../../config/publicPages";
+import { AREA_NAV_LINKS } from "../../config/serviceLocations";
 
 // On the homepage, section links stay in-page (#...). On other pages (service
 // pages) they point back to the homepage section.
@@ -149,6 +150,23 @@ export function SiteHeader() {
             Blog
           </a>
           {SERVICE_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="block py-3 brand-nav-link"
+              style={{ borderBottom: "1px solid rgba(212,175,55,0.1)", fontSize: "0.92rem", color: "var(--brand-muted)" }}
+            >
+              {item.label}
+            </a>
+          ))}
+          <p
+            className="pt-5 pb-2"
+            style={{ color: "var(--brand-gold)", fontSize: "0.72rem", fontWeight: 600, letterSpacing: "0.16em", textTransform: "uppercase" }}
+          >
+            Areas we serve
+          </p>
+          {AREA_NAV_LINKS.map((item) => (
             <a
               key={item.href}
               href={item.href}

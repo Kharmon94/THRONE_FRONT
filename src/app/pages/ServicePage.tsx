@@ -16,6 +16,7 @@ import {
   type ServiceRichText,
 } from "../../config/services";
 import { INTERNAL_BOOKING_PATH, SITE_URL } from "../../config/site";
+import { AreasWeServe } from "../components/PublicPageParts";
 
 // /services and /services/<slug>. The same content is written into static HTML
 // at build time by scripts/prerender.mjs (for search engines and no-JS visits);
@@ -268,10 +269,12 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
           {service.finalCta ? (
             <>
               <OtherServices current={service.slug} />
+              <AreasWeServe pageKey={service.slug} />
               <CustomBookingBlock cta={service.finalCta} refTag={"service-" + service.slug} />
             </>
           ) : (
             <>
+              <AreasWeServe pageKey={service.slug} />
               <BookingBlock refTag={"service-" + service.slug} />
               <OtherServices current={service.slug} />
             </>
@@ -314,6 +317,7 @@ export function ServicesIndexPage() {
             ))}
           </ul>
           <div className="max-w-3xl">
+            <AreasWeServe pageKey="services" />
             <BookingBlock refTag="services-index" />
           </div>
         </div>
