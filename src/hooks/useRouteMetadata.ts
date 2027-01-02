@@ -9,6 +9,9 @@ import {
   type PageMeta,
 } from "../config/publicPages";
 import { SERVICES, SERVICES_INDEX, SERVICES_INDEX_PATH, servicePath } from "../config/services";
+import { LOCATIONS } from "../config/locations";
+import { ABOUT_META } from "../config/about";
+import { PROJECTS_CATALOG, projectPath } from "../config/projects";
 
 type Meta = Pick<PageMeta, "path" | "title" | "description">;
 
@@ -20,6 +23,13 @@ const pages: Meta[] = [
   ...OTHER_META,
   { path: SERVICES_INDEX_PATH, title: SERVICES_INDEX.title, description: SERVICES_INDEX.description },
   ...SERVICES.map((s) => ({ path: servicePath(s.slug), title: s.title, description: s.description })),
+  ...LOCATIONS.map((page) => ({ path: page.path, title: page.title, description: page.description })),
+  ABOUT_META,
+  ...PROJECTS_CATALOG.filter((project) => project.hasDetailPage).map((project) => ({
+    path: projectPath(project.slug),
+    title: project.pageTitle || project.title,
+    description: project.pageDescription || project.summary,
+  })),
 ];
 
 function upsert(selector: string, tag: "meta" | "link", key: string, keyValue: string, attr: string, value: string) {
@@ -52,11 +62,10 @@ export function applyRouteMetadata(pathname: string) {
   set("name", "description", meta.description);
   set("property", "og:title", meta.title);
   set("property", "og:description",
-    path === "/" ? "Throne Technology builds websites and custom software. Schedule a conversation to talk through your project." : meta.description);
+    meta.description);
   set("property", "og:url", url);
   set("name", "twitter:title", meta.title);
-  set("name", "twitter:description",
-    path === "/" ? "Throne Technology builds websites and custom software. Schedule a conversation to talk through your project." : meta.description);
+  set("name", "twitter:description", meta.description);
 }
 
 /** Keeps head metadata aligned with the current path in both development and production. */

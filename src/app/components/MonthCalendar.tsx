@@ -122,7 +122,7 @@ export function MonthCalendar({
             key={d}
             className="text-center py-1"
             style={{
-              color: "rgba(212,175,55,0.45)",
+              color: "#E5C453",
               fontSize: "0.65rem",
               fontFamily: "var(--font-ui)",
               textTransform: "uppercase",
@@ -167,12 +167,12 @@ export function MonthCalendar({
                     ? "1px solid rgba(212,175,55,0.25)"
                     : "1px solid transparent",
                 color: disabled
-                  ? "rgba(255,255,255,0.18)"
+                  ? "rgba(243,243,245,0.48)"
                   : isSelected
                     ? "#F0D060"
-                    : "rgba(255,255,255,0.75)",
+                    : "var(--brand-offwhite)",
                 cursor: disabled ? "default" : "pointer",
-                opacity: disabled ? 0.55 : 1,
+                opacity: 1,
               }}
             >
               <span>{date.getDate()}</span>

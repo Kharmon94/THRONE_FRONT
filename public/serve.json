@@ -27,6 +27,30 @@
       "destination": "/projects.html"
     },
     {
+      "source": "/projects/queens-avengers",
+      "destination": "/projects/queens-avengers.html"
+    },
+    {
+      "source": "/projects/queens-avengers/",
+      "destination": "/projects/queens-avengers.html"
+    },
+    {
+      "source": "/projects/links",
+      "destination": "/projects/links.html"
+    },
+    {
+      "source": "/projects/links/",
+      "destination": "/projects/links.html"
+    },
+    {
+      "source": "/projects/fruits-of-my-labor",
+      "destination": "/projects/fruits-of-my-labor.html"
+    },
+    {
+      "source": "/projects/fruits-of-my-labor/",
+      "destination": "/projects/fruits-of-my-labor.html"
+    },
+    {
       "source": "/newsletter",
       "destination": "/newsletter.html"
     },
@@ -89,11 +113,43 @@
     {
       "source": "/services/marketing/",
       "destination": "/services/marketing.html"
+    },
+    {
+      "source": "/services/shopify-development",
+      "destination": "/services/shopify-development.html"
+    },
+    {
+      "source": "/services/shopify-development/",
+      "destination": "/services/shopify-development.html"
+    },
+    {
+      "source": "/web-design-long-island",
+      "destination": "/web-design-long-island.html"
+    },
+    {
+      "source": "/web-design-long-island/",
+      "destination": "/web-design-long-island.html"
+    },
+    {
+      "source": "/web-design-nyc",
+      "destination": "/web-design-nyc.html"
+    },
+    {
+      "source": "/web-design-nyc/",
+      "destination": "/web-design-nyc.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/about/",
+      "destination": "/about.html"
     }
   ],
   "headers": [
     {
-      "source": "**/*.@(js|css|svg|png|ico|woff2)",
+      "source": "**/*.@(js|css|svg|png|ico|woff2|webp)",
       "headers": [
         {
           "key": "Cache-Control",

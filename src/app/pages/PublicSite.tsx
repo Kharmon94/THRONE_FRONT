@@ -9,11 +9,23 @@ import { SiteFooter } from "../components/SiteFooter";
 import { HomeResources } from "../components/HomeResources";
 import { AppointmentsPage } from "./AppointmentsPage";
 import { ProjectsPage } from "./ProjectsPage";
+import { LocationPage } from "./LocationPage";
+import { AboutPage } from "./AboutPage";
+import { ProjectDetailPage } from "./ProjectDetailPage";
+import { LOCATIONS } from "../../config/locations";
+import { ABOUT_PATH } from "../../config/about";
+import { detailProjectBySlug } from "../../config/projects";
 
 export function PublicSite() {
   const path = window.location.pathname.replace(/\/+$/, "");
   if (path === "/appointments") return <AppointmentsPage />;
   if (path === "/projects") return <ProjectsPage />;
+  const projectSlug = path.startsWith("/projects/") ? path.slice("/projects/".length) : "";
+  const detailProject = projectSlug && !projectSlug.includes("/") ? detailProjectBySlug(projectSlug) : undefined;
+  if (detailProject) return <ProjectDetailPage project={detailProject} />;
+  const location = LOCATIONS.find((page) => page.path === path);
+  if (location) return <LocationPage page={location} />;
+  if (path === ABOUT_PATH) return <AboutPage />;
 
   return (
     <div
@@ -27,7 +39,7 @@ export function PublicSite() {
         <SiteHeader />
         <main id="main" tabIndex={-1}>
           <Hero />
-          <Contact />
+          <Contact showPartnerNote={false} />
           <SectionFlowArrow />
           <Services />
           <SectionFlowArrow />

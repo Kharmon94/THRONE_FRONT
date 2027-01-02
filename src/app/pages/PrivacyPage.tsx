@@ -5,7 +5,7 @@ import { BLOG_URL } from "../../config/site";
 // /privacy: factual notice for www.thronetechnology.com. Every statement here
 // must match current code and verified provider settings; update it (and its
 // effective date) whenever they change.
-const CONTACT = "sales@thronetechnology.com";
+const CONTACT = "admin@thronetechnology.com";
 const EFFECTIVE = "December 23, 2026";
 
 function H2({ children }: { children: ReactNode }) {
@@ -114,7 +114,7 @@ export function PrivacyPage() {
             items={[
               "Railway hosts this website and our server. Railway's platform logs record visitors' IP addresses and request details (such as the pages requested) and are kept for up to 90 days. Separately, our application is configured not to write email addresses, names, notes or the codes in our email links into its own request logs; this does not change what Railway's platform logs record.",
               "Resend delivers our emails. It keeps records of sent emails, including the recipient address and message, for 30 days, plus backups for 7 days. As of November 8, 2026, email open and click tracking is turned off for our sending domain.",
-              "Google Fonts: our pages load fonts from Google's servers, so your browser shares your IP address with Google when a page loads.",
+              "Fonts: our pages load fonts from this website. Your browser does not request fonts from Google.",
             ]}
           />
           <P>

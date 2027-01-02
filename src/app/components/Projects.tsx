@@ -3,7 +3,14 @@ import { motion, useInView } from "motion/react";
 import { ChevronUp, ExternalLink } from "lucide-react";
 import { GlassCard } from "./GlassCard";
 import { useProjects } from "../context/ProjectsContext";
-import { isSafeHttpUrl } from "../../utils/url";
+import {
+  displayProjectTag,
+  featuredProjectId,
+  projectImageSrc,
+  publicProjectUrl,
+} from "../../utils/projectDisplay";
+import { catalogDetailFor, mergePublishedProjects } from "../../utils/projectCatalog";
+import { projectPath } from "../../config/projects";
 import { useReduceAnimations } from "../../hooks/useReduceAnimations";
 import { BOOKING_IS_EXTERNAL, bookingHref } from "../../config/site";
 
@@ -16,7 +23,8 @@ export function Projects() {
   const { projects } = useProjects();
   const [activeFilter, setActiveFilter] = useState(ALL);
 
-  const published = projects.filter((p) => p.status === "published");
+  const published = mergePublishedProjects(projects);
+  const featuredId = featuredProjectId(published);
   const categories = [ALL, ...Array.from(new Set(published.map((p) => p.category)))];
   const filtered =
     activeFilter === ALL ? published : published.filter((p) => p.category === activeFilter);
@@ -59,7 +67,7 @@ export function Projects() {
           </h2>
           <p
             className="mt-4 max-w-xl mx-auto"
-            style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-ui)", fontSize: "0.95rem" }}
+            style={{ color: "var(--brand-muted)", fontFamily: "var(--font-ui)", fontSize: "0.95rem" }}
           >
             A selection of projects we&apos;re proud to have built for ambitious clients.
           </p>
@@ -107,7 +115,7 @@ export function Projects() {
                   activeFilter === cat
                     ? "1px solid rgba(212,175,55,0.5)"
                     : "1px solid rgba(255,255,255,0.07)",
-                color: activeFilter === cat ? "#030213" : "rgba(255,255,255,0.45)",
+                color: activeFilter === cat ? "#030213" : "var(--brand-muted)",
                 boxShadow:
                   activeFilter === cat ? "0 0 20px rgba(212,175,55,0.25)" : "none",
               }}
@@ -119,25 +127,34 @@ export function Projects() {
 
         {/* Projects grid */}
         {filtered.length === 0 ? (
-          <div className="text-center py-20" style={{ color: "rgba(255,255,255,0.25)", fontFamily: "var(--font-ui)" }}>
+          <div className="text-center py-20" style={{ color: "var(--brand-muted)", fontFamily: "var(--font-ui)" }}>
             No published projects in this category yet.
           </div>
         ) : (
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((project, i) => {
-              const hasLive = isSafeHttpUrl(project.live);
+              const detail = catalogDetailFor(project);
+              const liveUrl = publicProjectUrl(project.live);
+              const cardHref = detail?.hasDetailPage ? projectPath(detail.slug) : liveUrl;
+              const hasLink = cardHref !== null;
+              const imageSrc = projectImageSrc(project);
+              const showFeatured = featuredId !== null && project.id === featuredId;
               const card = (
                 <GlassCard
                   tilt
                   glow={`${project.color}18`}
-                  className={`overflow-hidden h-full group${hasLive ? " cursor-pointer" : ""}`}
+                  className={`overflow-hidden h-full group${hasLink ? " cursor-pointer" : ""}`}
                   style={{ border: `1px solid ${project.color}20` }}
                 >
                   {/* Image */}
                   <div className="relative h-44 overflow-hidden">
                     <img
-                      src={project.image ?? "https://placehold.co/400x300/1a1a1a/666?text=No+Image"}
+                      src={imageSrc ?? "https://placehold.co/400x300/1a1a1a/666?text=No+Image"}
                       alt={project.title}
+                      width={800}
+                      height={450}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       style={{ opacity: 0.55 }}
                     />
@@ -150,7 +167,7 @@ export function Projects() {
 
                     {/* Badges */}
                     <div className="absolute top-3 left-3 flex gap-2">
-                      {project.featured && (
+                      {showFeatured && (
                         <span
                           className="px-2.5 py-1 rounded-full text-xs"
                           style={{
@@ -167,8 +184,8 @@ export function Projects() {
                       )}
                     </div>
 
-                    {/* Live link indicator (card itself is the link) */}
-                    {hasLive && (
+                    {/* Link indicator (card itself is the link) */}
+                    {hasLink && !detail?.hasDetailPage && (
                       <div
                         className="absolute top-3 right-3 w-8 h-8 rounded-lg flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300"
                         style={{
@@ -194,20 +211,20 @@ export function Projects() {
 
                     <div
                       className="flex items-center gap-2 mb-3"
-                      style={{ color: "rgba(255,255,255,0.3)", fontSize: "0.75rem", fontFamily: "var(--font-ui)" }}
+                      style={{ color: "var(--brand-muted)", fontSize: "0.75rem", fontFamily: "var(--font-ui)" }}
                     >
-                      <span>{project.client}</span>
-                      {project.year && (
+                      <span>{project.category}</span>
+                      {project.client && project.year ? (
                         <>
                           <span>·</span>
                           <span>{project.year}</span>
                         </>
-                      )}
+                      ) : null}
                     </div>
 
                     <p
                       className="text-sm mb-4 leading-relaxed line-clamp-2"
-                      style={{ color: "rgba(255,255,255,0.45)", fontFamily: "var(--font-ui)" }}
+                      style={{ color: "var(--brand-muted)", fontFamily: "var(--font-ui)" }}
                     >
                       {project.description}
                     </p>
@@ -216,7 +233,7 @@ export function Projects() {
                     <div className="flex flex-wrap gap-1.5">
                       {project.tags.slice(0, 4).map((tag) => (
                         <span
-                          key={tag}
+                          key={displayProjectTag(tag)}
                           className="px-2 py-0.5 rounded text-xs"
                           style={{
                             background: `${project.color}12`,
@@ -225,10 +242,15 @@ export function Projects() {
                             fontFamily: "var(--font-ui)",
                           }}
                         >
-                          {tag}
+                          {displayProjectTag(tag)}
                         </span>
                       ))}
                     </div>
+                    {detail?.hasDetailPage && (
+                      <p className="mt-4 text-sm" style={{ color: "var(--brand-gold-lt)", fontFamily: "var(--font-ui)", fontWeight: 600 }}>
+                        View project details
+                      </p>
+                    )}
                   </div>
                 </GlassCard>
               );
@@ -244,13 +266,12 @@ export function Projects() {
                   }}
                   layout
                 >
-                  {hasLive ? (
+                  {cardHref ? (
                     <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
+                      href={cardHref}
+                      {...(detail?.hasDetailPage ? {} : { target: "_blank", rel: "noopener noreferrer" })}
                       className="block h-full"
-                      aria-label={`Open ${project.title}`}
+                      aria-label={detail?.hasDetailPage ? `View ${project.title} project details` : `Open ${project.title}`}
                     >
                       {card}
                     </a>

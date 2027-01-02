@@ -12,10 +12,10 @@ import {
   servicePath,
   type ServiceFinalCta,
   type ServicePageContent,
+  type ServiceFaq,
   type ServiceRichText,
 } from "../../config/services";
 import { INTERNAL_BOOKING_PATH, SITE_URL } from "../../config/site";
-import { CALCULATOR_PATH } from "../../config/publicPages";
 
 // /services and /services/<slug>. The same content is written into static HTML
 // at build time by scripts/prerender.mjs (for search engines and no-JS visits);
@@ -39,9 +39,9 @@ const bodyStyle = { color: "var(--brand-muted)", lineHeight: 1.75, fontSize: "1r
 const h3Style = { fontSize: "1.35rem", color: "var(--brand-offwhite)", lineHeight: 1.25 } as const;
 const cardStyle = { background: "rgba(255,255,255,0.03)", border: "1px solid rgba(212,175,55,0.18)" } as const;
 
-function RichText({ parts }: { parts: ServiceRichText }) {
+function RichParts({ parts }: { parts: ServiceRichText }) {
   return (
-    <p className="mt-4" style={bodyStyle}>
+    <>
       {parts.map((part, i) =>
         typeof part === "string" ? (
           <Fragment key={i}>{part}</Fragment>
@@ -51,8 +51,21 @@ function RichText({ parts }: { parts: ServiceRichText }) {
           </a>
         ),
       )}
+    </>
+  );
+}
+
+function RichText({ parts }: { parts: ServiceRichText }) {
+  return (
+    <p className="mt-4" style={bodyStyle}>
+      <RichParts parts={parts} />
     </p>
   );
+}
+
+function CopyParagraph({ value }: { value: string | ServiceRichText }) {
+  if (typeof value === "string") return <p className="mt-4" style={bodyStyle}>{value}</p>;
+  return <RichText parts={value} />;
 }
 
 function InfoCards({ cards, twoColumns }: { cards: { heading: string; text: string }[]; twoColumns?: boolean }) {
@@ -62,6 +75,23 @@ function InfoCards({ cards, twoColumns }: { cards: { heading: string; text: stri
         <div key={card.heading} className="p-5 sm:p-6 rounded-2xl" style={cardStyle}>
           <h3 className="font-display" style={h3Style}>{card.heading}</h3>
           <p className="mt-3" style={bodyStyle}>{card.text}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function FaqCards({ faqs }: { faqs: ServiceFaq[] }) {
+  return (
+    <div className="mt-6 grid gap-4">
+      {faqs.map((faq) => (
+        <div key={faq.question} className="p-5 sm:p-6 rounded-2xl" style={cardStyle}>
+          <h3 className="font-display" style={h3Style}>{faq.question}</h3>
+          {typeof faq.answer === "string" ? (
+            <p className="mt-3" style={bodyStyle}>{faq.answer}</p>
+          ) : (
+            <p className="mt-3" style={bodyStyle}><RichParts parts={faq.answer} /></p>
+          )}
         </div>
       ))}
     </div>
@@ -179,7 +209,7 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
                 <section className="mt-12">
                   <h2 className="font-display" style={h2Style}>{section.heading}</h2>
                   {section.paragraphs?.map((p, i) => (
-                    <p key={i} className="mt-4" style={bodyStyle}>{p}</p>
+                    <CopyParagraph key={i} value={p} />
                   ))}
                   {section.bullets && (
                     <ul className="mt-4 list-disc pl-6 space-y-2" style={bodyStyle}>
@@ -190,18 +220,19 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
                     <List className={(section.ordered ? "list-decimal" : "list-disc") + " mt-4 pl-6 space-y-2"} style={bodyStyle}>
                       {section.items.map((item) => (
                         <li key={item.lead}>
-                          <strong style={{ color: "var(--brand-offwhite)", fontWeight: 600 }}>{item.lead}</strong> {item.text}
+                          <strong style={{ color: "var(--brand-offwhite)", fontWeight: 600 }}>{item.lead}</strong>{" "}
+                          {typeof item.text === "string" ? item.text : <RichParts parts={item.text} />}
                         </li>
                       ))}
                     </List>
                   )}
                   {section.closing?.map((p, i) => (
-                    <p key={i} className="mt-4" style={bodyStyle}>{p}</p>
+                    <CopyParagraph key={i} value={p} />
                   ))}
                   {section.subsections && (
                     <InfoCards twoColumns cards={section.subsections.map((s) => ({ heading: s.heading, text: s.description }))} />
                   )}
-                  {section.faqs && <InfoCards cards={section.faqs.map((f) => ({ heading: f.question, text: f.answer }))} />}
+                  {section.faqs && <FaqCards faqs={section.faqs} />}
                   {section.links && (
                     <ul className="mt-4 space-y-2">
                       {section.links.map((l) => (
@@ -218,15 +249,6 @@ export function ServicePage({ service }: { service: ServicePageContent }) {
               </Fragment>
             );
           })}
-
-          {(service.slug === "business-app-integrations" || service.slug === "booking-custom-software") && (
-            <p className="mt-8" style={bodyStyle}>
-              Comparing subscriptions with a custom build?{" "}
-              <a href={CALCULATOR_PATH} className="underline" style={{ color: "var(--brand-gold-lt)" }}>
-                Use the Shopify app cost calculator
-              </a>.
-            </p>
-          )}
 
           {service.articles.length > 0 && (
             <section className="mt-12">

@@ -16,6 +16,12 @@ import { RescheduleBooking } from "./components/RescheduleBooking";
 import { canViewAdmin } from "../utils/permissions";
 import { ShopifyAppCostCalculatorPage } from "./pages/ShopifyAppCostCalculatorPage";
 import { CALCULATOR_PATH } from "../config/publicPages";
+import { LOCATIONS } from "../config/locations";
+import { ABOUT_PATH } from "../config/about";
+import { LocationPage } from "./pages/LocationPage";
+import { AboutPage } from "./pages/AboutPage";
+import { ProjectDetailPage } from "./pages/ProjectDetailPage";
+import { detailProjectBySlug, projectPath } from "../config/projects";
 import { useRouteMetadata } from "../hooks/useRouteMetadata";
 
 export type Page = "home" | "admin-login" | "admin" | "reschedule";
@@ -131,6 +137,30 @@ export default function App() {
     return (
       <MotionConfig reducedMotion="user">
         <ShopifyAppCostCalculatorPage />
+      </MotionConfig>
+    );
+  }
+  const location = LOCATIONS.find((page) => page.path === path);
+  if (location) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <LocationPage page={location} />
+      </MotionConfig>
+    );
+  }
+  if (path === ABOUT_PATH) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <AboutPage />
+      </MotionConfig>
+    );
+  }
+  const projectSlug = path.startsWith("/projects/") ? path.slice("/projects/".length) : "";
+  const detailProject = projectSlug && !projectSlug.includes("/") ? detailProjectBySlug(projectSlug) : undefined;
+  if (detailProject && path === projectPath(detailProject.slug)) {
+    return (
+      <MotionConfig reducedMotion="user">
+        <ProjectDetailPage project={detailProject} />
       </MotionConfig>
     );
   }

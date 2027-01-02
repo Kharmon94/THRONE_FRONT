@@ -41,9 +41,9 @@ export function Services() {
           </h2>
           <p
             className="mt-4 max-w-xl mx-auto"
-            style={{ color: "rgba(255,255,255,0.4)", fontFamily: "var(--font-ui)", fontSize: "0.95rem" }}
+            style={{ color: "var(--brand-muted)", fontFamily: "var(--font-ui)", fontSize: "0.95rem" }}
           >
-            Websites, booking and custom software, business app integrations, AI consulting and automation, and marketing with our partner Black Collar.
+            Websites, booking and custom software, Shopify development, business app integrations, AI consulting and automation, and marketing with our partner Black Collar.
           </p>
         </motion.div>
 

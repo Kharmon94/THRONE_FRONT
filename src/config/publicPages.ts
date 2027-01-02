@@ -23,9 +23,9 @@ export const SHOPIFY_ARTICLE_TITLE = "Shopify apps vs a custom app: signs your s
 
 export const HOME_META: PageMeta = {
   path: "/",
-  title: "Throne Technology | Websites & Custom Software",
+  title: "Throne Technology | Websites, Custom Software & AI — NYC & Long Island",
   description:
-    "Throne Technology builds websites and custom software. Schedule a conversation to talk through what you're trying to accomplish.",
+    "Throne Technology builds websites, booking and custom software, Shopify stores, app integrations and AI automation for businesses across New York City and Long Island.",
   h1: "Websites and custom software, built around your business.",
   crumb: "Home",
 };
@@ -34,16 +34,16 @@ export const APPOINTMENTS_META: PageMeta = {
   path: "/appointments",
   title: "Book a Free 15-Minute Discovery Call | Throne Technology",
   description:
-    "Choose a date and time for a free 15-minute call about your website, booking system, custom software, app integrations or marketing. See how booking works and what to prepare.",
+    "Choose a date and time for a free 15-minute call about your website, booking system, custom software, Shopify store, app integrations, AI automation or marketing.",
   h1: "Book a free 15-minute call about your project",
   crumb: "Book a call",
 };
 
 export const PROJECTS_META: PageMeta = {
   path: "/projects",
-  title: "Website & Custom Software Projects | Throne Technology",
+  title: "Projects: Websites, Custom Software & Shopify | Throne Technology",
   description:
-    "Browse Throne Technology's published portfolio of websites and custom software, explore the work by category, and see the services and review process behind each type of project.",
+    "Browse Throne Technology's published websites, custom web apps, SaaS tools and Shopify storefronts built for businesses in New York City, Long Island and beyond.",
   h1: "Projects: websites, software and connected business tools",
   crumb: "Projects",
 };
@@ -78,7 +78,17 @@ export const OTHER_META: PageMeta[] = [
 export const APPOINTMENTS_INTRO =
   "Use this booking page to request a free introductory call with our partner Black Collar. Choose from the available times below, then tell us a little about your business and what you want to work on.";
 
+export const APPOINTMENTS_CONTACT_LINE =
+  "Prefer to write or call first? Email admin@thronetechnology.com or call 347-659-3024 (Mon–Fri, 1:30–6:30 PM ET).";
+
 export const APPOINTMENTS_AFTER: CopySection[] = [
+  {
+    heading: "Who runs the first call",
+    paragraphs: [
+      "The free 15-minute discovery call is run by our partner Black Collar. They handle initial discovery and marketing strategy so we can look at your website, software, integrations, AI automation and marketing together in one conversation. Throne Technology scopes and builds the technical work.",
+    ],
+    links: [{ href: "https://blackcollar.io/", label: "Black Collar" }],
+  },
   {
     heading: "How to request an appointment",
     ordered: true,

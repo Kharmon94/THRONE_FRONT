@@ -4,6 +4,13 @@ export const SITE_URL = (import.meta.env.VITE_SITE_URL || "https://www.thronetec
 export const BLOG_URL = "https://blog.thronetechnology.com/";
 export const PARTNER_URL = "https://blackcollar.io/";
 
+export const CONTACT_PHONE = "347-659-3024";
+export const CONTACT_PHONE_HREF = "tel:+13476593024";
+export const CONTACT_EMAIL = "admin@thronetechnology.com";
+export const CONTACT_EMAIL_HREF = "mailto:admin@thronetechnology.com";
+export const CONTACT_HOURS = "Mon–Fri, 1:30–6:30 PM ET";
+export const SERVICE_AREA_LABEL = "Serving New York City & Long Island";
+
 // Google readiness placeholders — intentionally empty until Kyle creates the
 // properties. No tracking or verification tag is emitted while these are unset.
 //   VITE_GA4_MEASUREMENT_ID   e.g. G-XXXXXXXXXX (GA4 > Admin > Data streams)
@@ -50,5 +57,5 @@ export function bookingHref(ref?: string): string {
 
 // Approved partner wording shown next to the main booking buttons.
 export const BOOKING_PARTNER_LINE =
-  "Free 15-minute call to see what would bring you more bookings, whether that's your website, software or marketing. Run by our partner Black Collar.";
+  "Free 15-minute call to look at what would bring you more bookings and cut manual work—websites, custom software, Shopify, integrations, AI automation or marketing. Run by our partner Black Collar.";
 export const BOOKING_OFFER_LINE = "Ask about 3 months of marketing with no retainer.";

@@ -42,10 +42,9 @@ export function NewsletterPage() {
 
   useEffect(() => {
     document.title = "Throne Tech articles by email";
-    if (mode.kind === "signup") return;
     const meta = document.createElement("meta");
     meta.name = "robots";
-    meta.content = "noindex";
+    meta.content = "noindex, follow";
     document.head.appendChild(meta);
     return () => meta.remove();
   }, [mode.kind]);

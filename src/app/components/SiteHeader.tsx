@@ -3,19 +3,20 @@ import { createPortal } from "react-dom";
 import { CalendarDays, Menu, X } from "lucide-react";
 import { ThroneIcon } from "./ThroneIcon";
 import { BLOG_URL, bookingHref } from "../../config/site";
-import { SERVICES, servicePath } from "../../config/services";
+import { SERVICES, SERVICES_INDEX_PATH, servicePath } from "../../config/services";
+import { CALCULATOR_PATH } from "../../config/publicPages";
 
 // On the homepage, section links stay in-page (#...). On other pages (service
 // pages) they point back to the homepage section.
 const isHome = () => window.location.pathname.replace(/\/+$/, "") === "";
-const sectionHref = (hash: string) => (isHome() ? hash : "/" + hash);
-
 // Navigation lives in a drawer at every screen size.
 const NAV = [
-  { href: "#services", label: "Services" },
-  ...SERVICES.map((s) => ({ href: servicePath(s.slug), label: s.navLabel })),
-  { href: "/projects", label: "Work" },
+  { href: SERVICES_INDEX_PATH, label: "Services" },
+  { href: "/projects", label: "Projects" },
+  { href: "/about", label: "About" },
+  { href: CALCULATOR_PATH, label: "Calculator" },
 ];
+const SERVICE_LINKS = SERVICES.map((s) => ({ href: servicePath(s.slug), label: s.navLabel }));
 
 const FOCUSABLE = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -129,8 +130,8 @@ export function SiteHeader() {
           {NAV.map((item) => (
             <a
               key={item.href}
-              href={item.href.startsWith("#") ? sectionHref(item.href) : item.href}
-              onClick={(e) => onDrawerLink(e, item.href.startsWith("#") ? sectionHref(item.href) : item.href)}
+              href={item.href}
+              onClick={(e) => onDrawerLink(e, item.href)}
               className="block py-4 brand-nav-link"
               style={{ borderBottom: "1px solid rgba(212,175,55,0.14)", fontSize: "1rem" }}
             >
@@ -147,6 +148,17 @@ export function SiteHeader() {
           >
             Blog
           </a>
+          {SERVICE_LINKS.map((item) => (
+            <a
+              key={item.href}
+              href={item.href}
+              onClick={() => setOpen(false)}
+              className="block py-3 brand-nav-link"
+              style={{ borderBottom: "1px solid rgba(212,175,55,0.1)", fontSize: "0.92rem", color: "var(--brand-muted)" }}
+            >
+              {item.label}
+            </a>
+          ))}
         </nav>
         <a href={bookingHref("header-menu")} onClick={() => setOpen(false)} className="brand-btn mt-8 w-full">
           <CalendarDays size={16} aria-hidden="true" /> Schedule a Conversation

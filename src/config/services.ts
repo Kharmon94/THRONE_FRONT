@@ -17,7 +17,8 @@ export type ServiceRichText = (string | ServiceLink)[];
 export interface ServiceItem {
   /** Bold lead-in. */
   lead: string;
-  text: string;
+  /** Plain text, or mixed text and links. */
+  text: string | ServiceRichText;
 }
 
 export interface ServiceSubsection {
@@ -30,19 +31,20 @@ export interface ServiceSubsection {
 
 export interface ServiceFaq {
   question: string;
-  answer: string;
+  /** Plain text, or mixed text and links. JSON-LD uses the visible text. */
+  answer: string | ServiceRichText;
 }
 
 // Fields render in the order they are declared here.
 export interface ServiceSection {
   heading: string;
-  paragraphs?: string[];
+  paragraphs?: (string | ServiceRichText)[];
   bullets?: string[];
   items?: ServiceItem[];
   /** Render `items` as a numbered list. */
   ordered?: boolean;
   /** Paragraphs shown after the list. */
-  closing?: string[];
+  closing?: (string | ServiceRichText)[];
   subsections?: ServiceSubsection[];
   faqs?: ServiceFaq[];
   links?: ServiceLink[];
@@ -91,39 +93,171 @@ export const SERVICES: ServicePageContent[] = [
   {
     slug: "websites",
     navLabel: "Websites",
-    title: "Small Business Website Design | Throne Technology",
+    title: "Website Design Company & Redesign Services | Throne Technology",
     description:
-      "Websites for event venues, halls, salons and online stores that make it easy for customers to see what you offer and book, call or order.",
-    eyebrow: "Websites",
-    h1: "Websites that turn visitors into bookings",
+      "Small business web design, website redesign services and landing pages for NYC, Long Island and remote businesses. Fast mobile sites you own outright.",
+    eyebrow: "Websites · NYC, Long Island & Remote",
+    h1: "Websites and redesigns built to turn visitors into bookings and inquiries",
     intro: [
-      "Your website is often the first look a customer gets at your business. It should load fast on a phone, show clearly what you offer, and make the next step obvious: book a date, reserve a chair, place an order or send an inquiry.",
-      "Throne Technology builds websites around how your business actually gets customers, whether you run an event venue or hall, a salon, or a Shopify store.",
+      "Your website is usually the first thing a prospective customer checks before calling, booking or placing an order. If it loads slowly on a phone, buries what you do or makes reaching you feel like a chore, visitors leave for the next option.",
+      "Throne Technology is a website design company serving small and mid-size businesses across New York City, Long Island and nationwide. Whether you need a new small business web design, website redesign services for an older site, or focused landing page design services for a campaign, we build fast, clear sites around how your business actually wins customers.",
     ],
     sections: [
       {
         heading: "What we build",
-        bullets: [
-          "Business websites that explain your services, show your space or work, and lead visitors to book or contact you.",
-          "Landing pages for one offer, event or campaign, with a single clear action.",
-          "Online stores and store improvements, including Shopify.",
-          "Refreshes of an existing site that is slow, hard to use on mobile, or out of date.",
+        items: [
+          {
+            lead: "Small business websites:",
+            text: "Clear, mobile-first sites for local service companies, event venues, halls, salons, offices and growing brands—structured so visitors immediately understand what you offer and how to take the next step.",
+          },
+          {
+            lead: "Website redesign services:",
+            text: "Rebuilding slow, dated or hard-to-edit sites with cleaner structure, modern mobile layouts, compressed media and 301 redirect mapping so you do not lose existing search traffic.",
+          },
+          {
+            lead: "Landing page design services:",
+            text: "Focused single-offer pages for ads, promotions, seasonal bookings or new services, built around one clear action.",
+          },
+          {
+            lead: "Online stores and Shopify sites:",
+            text: [
+              "E-commerce builds and storefront improvements—see our dedicated ",
+              { href: "/services/shopify-development", label: "Shopify development" },
+              " page for store-specific work.",
+            ],
+          },
+          {
+            lead: "Forms that actually reach you:",
+            text: "Contact, quote and booking-request forms protected against spam and wired with proper email authentication (SPF, DKIM and DMARC) so inquiries do not land in junk folders.",
+          },
         ],
       },
       {
         heading: "Built for how customers decide",
-        bullets: [
-          "Mobile-first layouts, since most people will check you out on their phone.",
-          "Clear calls to action: book, call, get directions or shop.",
-          "Contact and inquiry forms that reach you and keep spam out.",
-          "Page titles, descriptions and structure that search engines can read.",
-          "Ownership basics handled: your domain, hosting and business email stay in your control.",
+        items: [
+          {
+            lead: "Mobile-first speed:",
+            text: "Most local and referral visitors open your site on a phone over cellular data. We keep page weight low, self-host fonts, compress images and avoid bloated page builders.",
+          },
+          {
+            lead: "Search-ready structure:",
+            text: "Clean page titles, meta descriptions, semantic headings, sitemaps and structured data so search engines can crawl and understand every service you offer.",
+          },
+          {
+            lead: "Accessibility basics:",
+            text: "Readable typography, strong color contrast, keyboard navigation and alt text built in from the start.",
+          },
+          {
+            lead: "Clear calls to action:",
+            text: "Prominent paths to book a time, call, email or request a quote without cluttering the screen.",
+          },
         ],
       },
       {
-        heading: "How a project runs",
+        heading: "How a website project runs and typical timelines",
+        ordered: true,
+        items: [
+          {
+            lead: "Free 15-minute call:",
+            text: "We review your current website (if you have one), your customers and what you want the site to accomplish.",
+          },
+          {
+            lead: "Written scope and sitemap:",
+            text: "You approve the exact list of pages, features, copy needs and timeline before we write code.",
+          },
+          {
+            lead: "Design and staging build:",
+            text: "We build on a private staging link so you can test every page on your own phone and computer and request revisions.",
+          },
+          {
+            lead: "Launch and post-launch checks:",
+            text: "We verify forms, mobile layouts, redirects, metadata and Google Search Console indexing at launch.",
+          },
+        ],
+        closing: [
+          "Timelines depend on page count, custom features and how quickly copy and photos are ready. A focused service website or landing page moves much faster than a large redesign with custom booking or e-commerce workflows—we lock in a realistic schedule in your written scope before starting.",
+        ],
+      },
+      {
+        heading: "What you own",
         paragraphs: [
-          "It starts with a free 15-minute call about your business and what you want the site to do. From there we agree on the pages and content, build the site, review it with you, and launch it. After launch we can keep it maintained and updated.",
+          "You own your domain name, DNS, hosting account, business email and website code. We set everything up under accounts controlled by your business so you are never locked into an agency or proprietary builder.",
+        ],
+      },
+      {
+        heading: "What drives the cost of a website",
+        paragraphs: [
+          "We quote each project after reviewing your goals rather than forcing every business into one template. Cost is shaped by:",
+        ],
+        items: [
+          {
+            lead: "Number of unique page layouts:",
+            text: "A 5-page service site vs. a multi-service site with location pages, project showcases and custom landing pages.",
+          },
+          {
+            lead: "Copy and media preparation:",
+            text: "Whether your text and photos are ready or need organization and editing.",
+          },
+          {
+            lead: "Integrations and forms:",
+            text: "Simple contact forms vs. connected CRM, calendar, payment or newsletter workflows.",
+          },
+          {
+            lead: "Redesign migration work:",
+            text: "Mapping legacy URLs, redirects and content cleanup from an older platform.",
+          },
+          {
+            lead: "Ongoing maintenance:",
+            text: "Launch-only handoff vs. ongoing updates, backups and improvements after launch.",
+          },
+        ],
+      },
+      {
+        heading: "Related work",
+        paragraphs: [
+          [
+            "See our ",
+            { href: "/projects", label: "Projects" },
+            " page for published websites and storefronts, including ",
+            "Sour Audio",
+            " (record label e-commerce site) and ",
+            { href: "/projects/fruits-of-my-labor", label: "Fruits Of My Labor" },
+            " (Shopify storefront for FOML NYC). Looking for regional details? Visit our ",
+            { href: "/web-design-nyc", label: "New York City web design" },
+            " and ",
+            { href: "/web-design-long-island", label: "Long Island web design" },
+            " pages.",
+          ],
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        faqs: [
+          {
+            question: "Should we use a website builder or a custom website?",
+            answer:
+              "If you only need a simple brochure page and want to edit everything yourself right away, a builder can be enough. A custom website makes sense when speed, search visibility, custom booking or integrations matter—and when you want full control without fighting rigid templates.",
+          },
+          {
+            question: "Will a website redesign hurt our Google rankings?",
+            answer:
+              "Not when handled properly. We audit your existing URLs before launch, map 301 redirects for any changed paths, keep or strengthen your page titles and headings, and resubmit your sitemap in Google Search Console.",
+          },
+          {
+            question: "Do we need a full website or just a landing page?",
+            answer:
+              "If you are testing one campaign or offer, a focused landing page can be the fastest start. If customers search for multiple services or research your credibility before booking, a full multi-page site works better.",
+          },
+          {
+            question: "Who maintains the website after launch?",
+            answer:
+              "You can manage updates yourself using our handoff notes, or keep Throne Technology on for ongoing maintenance, speed checks, backups and new pages.",
+          },
+          {
+            question: "Do you work with businesses outside New York City and Long Island?",
+            answer:
+              "Yes. While we serve New York City and Long Island closely, we work remotely with small and mid-size businesses across the United States.",
+          },
         ],
       },
     ],
@@ -134,40 +268,379 @@ export const SERVICES: ServicePageContent[] = [
       { path: "/2026/12/website-forms-and-spam.html", title: "Website forms and spam: how to protect contact forms without losing real inquiries" },
       { path: "/2026/11/website-maintenance-after-launch.html", title: "Website maintenance: what a business website needs after launch" },
     ],
+    finalCta: {
+      heading: "Talk it through on a free call",
+      paragraphs: [
+        [
+          "Call ",
+          { href: "tel:+13476593024", label: "347-659-3024" },
+          " or email ",
+          { href: "mailto:admin@thronetechnology.com", label: "admin@thronetechnology.com" },
+          ". The free 15-minute call is run by our partner Black Collar.",
+        ],
+      ],
+      label: "Book a free 15-minute call",
+    },
+    schema: {
+      serviceType: "Website design",
+      catalogName: "Website design services",
+    },
+  },
+  {
+    slug: "shopify-development",
+    navLabel: "Shopify development",
+    title: "Shopify Developer & Custom Shopify Development | Throne Technology",
+    description:
+      "Shopify development company serving NYC, Long Island and remote brands. Custom Liquid themes, private Shopify apps, Shopify Flow automation and integrations.",
+    eyebrow: "Shopify development",
+    h1: "Shopify development for stores that have outgrown off-the-shelf themes and app stacks",
+    intro: [
+      "Shopify makes it fast to launch an online store, but growing brands eventually hit the same walls: slow themes weighed down by stacked apps, rigid product pages that do not fit how you sell, and monthly app bills that keep climbing for features you barely use.",
+      "Throne Technology is a Shopify development company serving brands across New York City, Long Island and nationwide. Whether you need a Shopify developer for a custom Liquid storefront, a private Shopify app, cleaner product data with metafields and metaobjects, or Shopify Flow and back-office integrations, we build directly in your store and hand over clean code you own.",
+    ],
+    sections: [
+      {
+        heading: "What we build on Shopify",
+        items: [
+          {
+            lead: "Custom Shopify storefronts and Liquid themes:",
+            text: "Fast, mobile-first storefronts designed around your catalog, brand and checkout flow—without bloated page builders.",
+          },
+          {
+            lead: "Theme upgrades and speed fixes:",
+            text: "Cleaning up unused app scripts, optimizing images and templates, and modernizing older themes to Online Store 2.0 sections.",
+          },
+          {
+            lead: "Private and custom Shopify apps:",
+            text: "Purpose-built apps for custom pricing, bundles, fulfillment logic, supplier feeds or internal operations when public apps do not fit.",
+          },
+          {
+            lead: "Metafields and metaobjects architecture:",
+            text: "Structured product specs, size guides, lookbooks and repeatable content blocks your team can edit in Shopify admin without touching code.",
+          },
+          {
+            lead: "Shopify Flow and business app integrations:",
+            text: "Connecting Shopify orders, customers and inventory to your CRM, email marketing, accounting or internal tools so your team stops copying data by hand.",
+          },
+          {
+            lead: "Liquid vs. headless guidance:",
+            text: "Straight answers on when a tuned Liquid theme is the right call and when a headless storefront actually makes sense.",
+          },
+        ],
+      },
+      {
+        heading: "Public Shopify apps vs. a custom app",
+        paragraphs: [
+          "Most stores start by installing public apps for reviews, upsells, subscriptions, custom fields and fulfillment rules. Over time, overlapping apps slow down page loads, break after theme updates and add up to hundreds of dollars a month in recurring fees.",
+          "Sometimes a public app or Shopify Flow is still the simplest answer, and we will tell you when it is. When your store needs behavior that spans multiple tools, or when app subscriptions are costing more than a focused build, a private app gives you exact fit and full control.",
+        ],
+        after: [
+          "Use our ",
+          { href: "/tools/shopify-app-cost-calculator", label: "Shopify app cost calculator" },
+          " to compare your current monthly app subscriptions against a one-time custom build, or read our guide on ",
+          { href: "https://blog.thronetechnology.com/2026/11/shopify-apps-vs-custom-app.html", label: "Shopify apps vs a custom app: signs your store has outgrown its apps" },
+          ".",
+        ],
+      },
+      {
+        heading: "Related Shopify work",
+        paragraphs: [
+          "We have built and customized Shopify storefronts for New York City and Long Island clothing and retail brands using Shopify Liquid, HTML, CSS and JavaScript:",
+        ],
+        items: [
+          {
+            lead: "Fruits Of My Labor (FOML NYC):",
+            text: "Shopify clothing storefront built with Liquid, HTML, CSS and JavaScript.",
+          },
+          {
+            lead: "Intuition 516:",
+            text: "Shopify storefront for the Long Island-based Intuition 516 clothing brand, built with Liquid, HTML, CSS and JavaScript.",
+          },
+        ],
+        after: [
+          "See all published builds on our ",
+          { href: "/projects", label: "Projects" },
+          " page.",
+        ],
+      },
+      {
+        heading: "How a Shopify project runs and what you own",
+        ordered: true,
+        items: [
+          {
+            lead: "Free 15-minute call:",
+            text: "We look at your store, your current theme and apps, and the bottlenecks holding back sales or operations.",
+          },
+          {
+            lead: "Written scope:",
+            text: "You receive a clear breakdown of pages, templates, integrations or app features, plus a realistic timeline before work begins.",
+          },
+          {
+            lead: "Staging build and review:",
+            text: "We work in a duplicate theme or development store so your live store stays safe while you test every template and flow on mobile and desktop.",
+          },
+          {
+            lead: "Launch and handoff:",
+            text: "Everything lives in your Shopify admin, your domain and your repository. You own the custom code, theme files and accounts—no lock-in.",
+          },
+        ],
+      },
+      {
+        heading: "What drives the cost of Shopify development",
+        paragraphs: [
+          "Every Shopify build is quoted after we review your store, because scope varies widely. The main factors that shape timeline and budget are:",
+        ],
+        items: [
+          {
+            lead: "Theme customization vs. full custom design:",
+            text: "Adapting an Online Store 2.0 theme takes less time than designing and coding every template from scratch.",
+          },
+          {
+            lead: "Catalog complexity:",
+            text: "Number of product types, variants, custom metafields, size charts, bundles or B2B rules.",
+          },
+          {
+            lead: "Custom app or integration logic:",
+            text: "Connecting external APIs, ERPs, CRMs, fulfillment partners or custom checkout/cart rules.",
+          },
+          {
+            lead: "Data migration and cleanup:",
+            text: "Moving products, customers, redirects and URLs from another platform without losing search traffic.",
+          },
+          {
+            lead: "Ongoing care:",
+            text: "Whether you only need a launch or want post-launch updates, theme maintenance and new landing pages.",
+          },
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        faqs: [
+          {
+            question: "Do you work with Shopify stores in NYC and Long Island, or only locally?",
+            answer:
+              "We serve businesses across New York City and Long Island—whether you are looking for a Shopify developer on Long Island or a Shopify developer in NYC—and we also work remotely with brands across the United States.",
+          },
+          {
+            question: "Should we build a headless Shopify store or stay on a Liquid theme?",
+            answer: [
+              "For most small and mid-size brands, a well-built Online Store 2.0 Liquid theme is faster to build, easier for your team to edit and cheaper to maintain than headless. Headless only pays off when you have complex multi-channel or custom front-end requirements. We walk through the trade-offs on our ",
+              { href: "https://blog.thronetechnology.com/2026/12/headless-shopify-vs-liquid-theme.html", label: "Headless Shopify vs a Liquid Theme" },
+              " guide.",
+            ],
+          },
+          {
+            question: "Can you fix a slow Shopify store without rebuilding it from scratch?",
+            answer:
+              "Yes. Many slow stores only need an app audit, removal of leftover scripts, image compression and template cleanup rather than a full redesign.",
+          },
+          {
+            question: "When should we use Shopify Flow instead of custom code?",
+            answer:
+              "Start with Shopify Flow for straightforward trigger-and-action rules inside Shopify (like tagging orders, alerting staff or routing VIP customers). Custom code or a private app is better when you need custom UI, complex transformations or reliable syncing with external systems.",
+          },
+          {
+            question: "Will we own our Shopify store, theme code and domain?",
+            answer: [
+              "Yes. Your Shopify account, domain, theme code and any private app repository stay in your name. You can read our ",
+              { href: "https://blog.thronetechnology.com/2026/12/domain-hosting-email-ownership.html", label: "account ownership checklist" },
+              " for what every store owner should control.",
+            ],
+          },
+        ],
+        links: [
+          { href: "/tools/shopify-app-cost-calculator", label: "Shopify app cost calculator" },
+          { href: "/services/business-app-integrations", label: "Business app integrations" },
+          { href: "/services/websites", label: "Websites" },
+          { href: "/projects", label: "Projects" },
+        ],
+      },
+    ],
+    articles: [
+      { path: "/2026/11/shopify-apps-vs-custom-app.html", title: "Shopify apps vs a custom app: signs your store has outgrown its apps" },
+      { path: "/2026/12/shopify-flow-automation-guide.html", title: "Shopify Flow: What to Automate Before Custom Code" },
+      { path: "/2026/12/shopify-metafields-vs-metaobjects.html", title: "Shopify Metafields vs Metaobjects: A Plain-English Guide" },
+      { path: "/2026/12/headless-shopify-vs-liquid-theme.html", title: "Headless Shopify vs a Liquid Theme: Which Fits Your Store?" },
+      { path: "/2026/11/website-speed-for-small-businesses.html", title: "Website speed for small businesses: what slows a site down and what to fix first" },
+    ],
+    finalCta: {
+      heading: "Talk it through on a free call",
+      paragraphs: [
+        [
+          "Call ",
+          { href: "tel:+13476593024", label: "347-659-3024" },
+          " or email ",
+          { href: "mailto:admin@thronetechnology.com", label: "admin@thronetechnology.com" },
+          ". The free 15-minute call is run by our partner Black Collar.",
+        ],
+      ],
+      label: "Book a free 15-minute call",
+    },
+    schema: {
+      serviceType: "Shopify development",
+      catalogName: "Shopify development services",
+    },
   },
   {
     slug: "booking-custom-software",
     navLabel: "Booking & custom software",
-    title: "Booking Systems & Custom Software | Throne Technology",
+    title: "Custom Software Development & Booking Systems | Throne Technology",
     description:
-      "Online booking and custom software for venues, halls, salons and small businesses: let customers request or book times, and replace spreadsheets with tools built around your process.",
-    eyebrow: "Booking & custom software",
-    h1: "Booking and custom software built around how you work",
+      "Custom software development company in New York building online booking systems, client portals, dashboards and custom web apps with React, TypeScript and Ruby on Rails.",
+    eyebrow: "Booking & Custom Software",
+    h1: "Booking systems and custom software built around how your business operates",
     intro: [
-      "If bookings come in by phone, text, DM and email, details get lost and evenings disappear into back-and-forth. If the business runs on spreadsheets and copy-paste, the same information gets typed in more than once.",
-      "Throne Technology builds booking flows and custom software that fit the way you already work, so customers can book more easily and your team spends less time on admin.",
+      "When bookings arrive across phone calls, texts, Instagram DMs and email, details get missed and evenings disappear into back-and-forth. When operations run on sprawling spreadsheets and copy-paste, your team spends hours doing work software should handle automatically.",
+      "Throne Technology is a custom software development company serving New York City, Long Island and remote businesses. We build online booking systems, custom web applications, client portals and internal dashboards—using proven stacks like React, TypeScript and Ruby on Rails—so your tools fit your workflow instead of forcing your team to work around them.",
     ],
     sections: [
       {
         heading: "What we build",
+        items: [
+          {
+            lead: "Booking system development:",
+            text: "Online appointment scheduling and date-request flows with the hours, buffers, staff rules, room availability or intake questions your business actually needs.",
+          },
+          {
+            lead: "Venue, hall and studio inquiry workflows:",
+            text: "Structured date-request forms that capture event type, headcount, preferred dates and requirements in one place instead of scattered DMs.",
+          },
+          {
+            lead: "Custom web app development:",
+            text: "Full-stack customer portals, member areas, course platforms and SaaS applications built with React, TypeScript and Ruby on Rails.",
+          },
+          {
+            lead: "Internal dashboards and spreadsheet replacements:",
+            text: "Purpose-built tools for tracking jobs, clients, orders, schedules or campaigns without fragile spreadsheet formulas.",
+          },
+          {
+            lead: "Automated confirmations and notifications:",
+            text: "Instant confirmation emails, calendar updates and internal alerts triggered as soon as a request or booking comes in.",
+          },
+        ],
+      },
+      {
+        heading: "Off-the-shelf tool or custom software?",
+        paragraphs: [
+          "We do not push custom code when an existing tool will solve the problem cleanly. If a standard scheduling app or SaaS tool covers 90% of what you need, we will say so on the first call and help you configure or integrate it.",
+          "Custom software pays off when:",
+        ],
         bullets: [
-          "Online booking and appointment scheduling with the days, times and rules you choose.",
-          "Inquiry and date-request forms for venues and halls, so every request lands in one place with the details you need.",
-          "Customer portals and internal dashboards for bookings, clients, orders or jobs.",
-          "Custom tools that replace spreadsheets and repeated manual steps.",
-          "Automatic confirmation and reminder emails.",
+          "Your booking or pricing rules do not fit off-the-shelf calendars.",
+          "You are paying for three or four disconnected apps that still require manual copy-paste between them.",
+          "Your team loses hours every week to manual tracking, reporting or status updates.",
+          "You are building a proprietary customer-facing product or SaaS tool you want to own.",
         ],
       },
       {
-        heading: "Off-the-shelf or custom?",
-        paragraphs: [
-          "Sometimes an existing booking or scheduling tool is the right answer, and we'll tell you so. Custom software makes sense when your process doesn't fit the tools available, when you're paying for several apps that don't talk to each other, or when the manual work is costing you real time.",
+        heading: "How a software project runs and typical timelines",
+        ordered: true,
+        items: [
+          {
+            lead: "Free 15-minute discovery call:",
+            text: "Walk through how bookings or internal work move through your business today.",
+          },
+          {
+            lead: "Written scope and first-phase plan:",
+            text: "We define the smallest useful first version so you get working software in your hands quickly instead of waiting months for a bloated launch.",
+          },
+          {
+            lead: "Iterative build on staging:",
+            text: "Features are delivered in reviewable milestones you can test with real scenarios.",
+          },
+          {
+            lead: "Launch, documentation and ownership:",
+            text: "We deploy to your hosting environment, document the setup and hand over full repository and account access.",
+          },
+        ],
+        closing: [
+          "Focused booking flows and internal tools take significantly less time than multi-role portals or SaaS products; every written scope includes milestone dates before work starts.",
         ],
       },
       {
-        heading: "How a project runs",
+        heading: "What you own",
         paragraphs: [
-          "On a free 15-minute call we map how bookings or work move through your business today. Then we agree on what to build first, build it in steps you can review, and launch it with you.",
+          "You own the source code repository, database, hosting accounts, domain and customer data. Nothing is held behind a proprietary license.",
+        ],
+      },
+      {
+        heading: "What drives the cost of custom software and booking builds",
+        items: [
+          {
+            lead: "User roles and permissions:",
+            text: "A single admin + customer booking flow is simpler than multi-tenant staff, partner and customer portals.",
+          },
+          {
+            lead: "Business logic and rules:",
+            text: "Deposits, dynamic availability, recurring schedules, approvals or custom calculations.",
+          },
+          {
+            lead: "Third-party integrations:",
+            text: "Connecting Stripe/payments, calendars, CRMs, SMS/email providers or accounting software.",
+          },
+          {
+            lead: "Data migration:",
+            text: "Importing existing customer records, schedules or spreadsheets cleanly.",
+          },
+          {
+            lead: "Ongoing support:",
+            text: "Post-launch maintenance, hosting monitoring and phase-two features.",
+          },
+        ],
+      },
+      {
+        heading: "Related work",
+        paragraphs: [
+          [
+            "Explore our custom web app and SaaS builds on our ",
+            { href: "/projects", label: "Projects" },
+            " page, including ",
+            { href: "/projects/queens-avengers", label: "Queens Avengers" },
+            " (full-stack React, TypeScript and Ruby on Rails application) and ",
+            { href: "/projects/links", label: "Links" },
+            " (React and Rails link-campaign management SaaS for Black Collar Media Group).",
+          ],
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        faqs: [
+          {
+            question: "What tech stack do you use for custom web applications?",
+            answer:
+              "Most of our custom web apps and booking systems are built with React, TypeScript and Ruby on Rails, chosen for long-term maintainability, security and clean APIs.",
+          },
+          {
+            question: "Can you add online booking to our existing website without rebuilding the whole site?",
+            answer: [
+              "Yes. We can embed or connect a custom booking flow into your current site, or build it alongside a ",
+              { href: "/services/websites", label: "website redesign" },
+              ".",
+            ],
+          },
+          {
+            question: "What should we prepare before hiring a developer for custom software?",
+            answer: [
+              "Start by listing the daily tasks taking too much time, the tools you use now, and the core steps a customer or staff member needs to complete. Our guide on ",
+              { href: "https://blog.thronetechnology.com/2026/11/prepare-before-hiring-developer.html", label: "what to prepare before hiring a developer" },
+              " walks through a simple checklist.",
+            ],
+          },
+          {
+            question: "Will we be locked into Throne Technology to host or update the app?",
+            answer:
+              "No. Your code lives in a standard repository and deploys to standard cloud hosting in your own accounts, so your team or any qualified developer can maintain it.",
+          },
+          {
+            question: "Can you connect custom software to our CRM, email or AI workflows?",
+            answer: [
+              "Yes—see our ",
+              { href: "/services/business-app-integrations", label: "Business app integrations" },
+              " and ",
+              { href: "/services/ai-consulting-automation", label: "AI consulting & automation" },
+              " pages for how we connect tools end to end.",
+            ],
+          },
         ],
       },
     ],
@@ -176,48 +649,191 @@ export const SERVICES: ServicePageContent[] = [
       { path: "/2026/12/website-forms-and-spam.html", title: "Website forms and spam: how to protect contact forms without losing real inquiries" },
       { path: "/2026/12/webhooks-vs-api-polling.html", title: "Webhooks vs API polling: how to keep your business apps in sync" },
     ],
+    finalCta: {
+      heading: "Talk it through on a free call",
+      paragraphs: [
+        [
+          "Call ",
+          { href: "tel:+13476593024", label: "347-659-3024" },
+          " or email ",
+          { href: "mailto:admin@thronetechnology.com", label: "admin@thronetechnology.com" },
+          ". The free 15-minute call is run by our partner Black Collar.",
+        ],
+      ],
+      label: "Book a free 15-minute call",
+    },
+    schema: {
+      serviceType: "Custom software development",
+      catalogName: "Booking and custom software services",
+    },
   },
   {
     slug: "business-app-integrations",
     navLabel: "Business app integrations",
-    title: "Business App Integrations: CRM, Payments & Email | Throne Technology",
+    title: "Business App Integrations & CRM Integration Services | Throne Technology",
     description:
-      "Connect your website, booking, CRM, payments, email and Shopify apps so information flows between them automatically instead of being copied by hand.",
-    eyebrow: "Business app integrations",
-    h1: "Connect the apps your business already runs on",
+      "CRM integration services, API and webhook integrations, and business process automation connecting your website, bookings, payments, email and Shopify store.",
+    eyebrow: "Business App Integrations",
+    h1: "Connect the apps your business already runs on—without manual copy-paste",
     intro: [
-      "Most small businesses use several tools: a website, a booking calendar, a CRM, payments, email marketing, and for stores, Shopify and its apps. When those tools don't share information, someone ends up copying it between them, and things slip through.",
-      "Throne Technology connects your apps so a new booking, order or inquiry shows up where it needs to be, without retyping.",
+      "Most small businesses rely on five to ten separate tools: a website, a booking calendar, a CRM, a payment processor, email marketing, accounting software and—for e-commerce—Shopify and its apps. When those tools do not talk to each other, someone on your team ends up copying the same customer details by hand until records fall out of sync.",
+      "Throne Technology provides CRM integration services, API integrations and business process automation so a new inquiry, booking, invoice or order flows cleanly to every system that needs it—with error handling and clear documentation.",
     ],
     sections: [
       {
         heading: "What we connect",
-        bullets: [
-          "Website forms and bookings to your CRM or customer list.",
-          "Payments to orders, bookings and your records.",
-          "Email tools, so new contacts get the right follow-up.",
-          "Shopify stores with the apps and systems around them.",
-          "Calendars, spreadsheets and internal tools your team uses every day.",
+        items: [
+          {
+            lead: "Website forms and bookings to your CRM:",
+            text: "New leads and appointments create or update CRM contacts automatically with source tracking intact.",
+          },
+          {
+            lead: "Payments to orders, bookings and accounting:",
+            text: "Connecting Stripe or checkout events to your booking records, customer portal or accounting tools such as QuickBooks.",
+          },
+          {
+            lead: "Email and follow-up tools:",
+            text: "Triggering clean confirmations, onboarding messages and list updates without duplicate contacts or broken deliverability.",
+          },
+          {
+            lead: "Shopify stores and back-office systems:",
+            text: "Syncing orders, inventory, customer tags and fulfillment updates through Shopify Flow, webhooks or custom APIs.",
+          },
+          {
+            lead: "Calendars, spreadsheets and internal apps:",
+            text: "Replacing manual exports and weekly copy-paste reporting with scheduled or real-time syncs.",
+          },
         ],
       },
       {
-        heading: "How it works",
+        heading: "How we build reliable integrations",
         paragraphs: [
-          "Apps can notify each other the moment something happens (webhooks), or one app can check another on a schedule (API polling). We pick the approach that fits your tools, handle errors so data isn't silently lost, and document what was connected so you aren't dependent on guesswork later.",
+          "Integrations fail silently when they are glued together without monitoring. We choose the right mechanism for each tool:",
+        ],
+        items: [
+          {
+            lead: "Webhooks",
+            text: "when an app can notify another the instant an event happens (new booking, paid order, submitted form).",
+          },
+          {
+            lead: "API polling",
+            text: "when an older system needs to be checked on a reliable schedule.",
+          },
+          {
+            lead: "Off-the-shelf automation (Zapier, Make, n8n, Shopify Flow) vs. custom middleware:",
+            text: "We use off-the-shelf automation tools inside your own accounts whenever they are clean and cost-effective, and write custom code only when rate limits, complex data mapping or reliability require it.",
+          },
+          {
+            lead: "Error handling and documentation:",
+            text: "Every connection is documented—what triggers it, what fields map where, and how failures are logged—so your team is never guessing how things stay in sync.",
+          },
+        ],
+      },
+      {
+        heading: "Signs your business is ready for app integration",
+        bullets: [
+          "Staff copy the same customer name, email or order details into two or more systems every day.",
+          "Leads or bookings slip through the cracks because inquiries arrive in different inboxes and tools.",
+          "Weekly reports take hours of exporting CSVs and stitching spreadsheets together.",
+          "Your Shopify store runs overlapping apps that conflict or require manual reconciliation.",
         ],
         after: [
-          "If some of that work involves reading emails, pulling details from documents or drafting replies, see our ",
-          { href: "/services/ai-consulting-automation", label: "AI consulting and automation services" },
-          ".",
+          "(Need AI to sort inquiries, extract details from PDFs or draft replies inside those workflows? See our ",
+          { href: "/services/ai-consulting-automation", label: "AI consulting & automation" },
+          " page.)",
         ],
       },
       {
-        heading: "Signs it's time",
-        bullets: [
-          "You copy the same customer details into more than one system.",
-          "Inquiries or orders get missed because they arrive in different places.",
-          "Your store relies on several apps that overlap or don't work well together.",
-          "Reports take hours to put together by hand.",
+        heading: "How a project runs, timelines and ownership",
+        ordered: true,
+        items: [
+          {
+            lead: "Free 15-minute call:",
+            text: "Map the exact tools you use today and where data is being retyped or dropped.",
+          },
+          {
+            lead: "Written integration plan:",
+            text: "Clear diagram and field mapping of what connects to what, plus timeline.",
+          },
+          {
+            lead: "Build and test:",
+            text: "Tested with real edge cases (duplicates, missing fields, retries) before turning on live traffic.",
+          },
+          {
+            lead: "Handoff in your accounts:",
+            text: "All automations, API keys and custom scripts live in accounts you own and control.",
+          },
+        ],
+      },
+      {
+        heading: "What drives the cost of an integration project",
+        items: [
+          {
+            lead: "Number of systems and sync direction:",
+            text: "One-way form-to-CRM syncs are simpler than two-way syncs between a CRM, Shopify and accounting software.",
+          },
+          {
+            lead: "API quality and documentation:",
+            text: "Modern REST/webhook APIs move much faster than legacy software with limited endpoints.",
+          },
+          {
+            lead: "Data cleanup and deduplication:",
+            text: "Handling messy historical records before turning on automated syncing.",
+          },
+          {
+            lead: "Custom error alerts and retry logic:",
+            text: "Ensuring failed webhooks or temporary outages never drop an order or lead.",
+          },
+        ],
+      },
+      {
+        heading: "Related work",
+        paragraphs: [
+          [
+            "We have built internal tools, GoHighLevel integrations and customer-facing web applications for ",
+            "Black Collar",
+            " and ",
+            { href: "/projects/links", label: "Links" },
+            ", plus Shopify storefronts on our ",
+            { href: "/projects", label: "Projects" },
+            " page.",
+          ],
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        faqs: [
+          {
+            question: "Do we need custom code, or can you build in Zapier, Make, n8n or Shopify Flow?",
+            answer:
+              "Whenever an off-the-shelf tool in your own account can do the job reliably, we use it. We build custom API/webhook integrations when you need tighter reliability, complex data rules or lower recurring task fees.",
+          },
+          {
+            question: "What happens if one of our apps goes down temporarily?",
+            answer:
+              "We design integrations with retries, logging and failure alerts so a brief outage does not silently lose a booking, lead or order.",
+          },
+          {
+            question: "Can you fix our email deliverability while connecting our forms and CRM?",
+            answer: [
+              "Yes. We check SPF, DKIM and DMARC records so automated confirmations and follow-ups land in inboxes rather than spam. See our ",
+              { href: "https://blog.thronetechnology.com/2026/12/spf-dkim-dmarc-business-email.html", label: "SPF, DKIM and DMARC guide" },
+              ".",
+            ],
+          },
+          {
+            question: "Will we own the automation workflows and API credentials?",
+            answer:
+              "Yes. Everything is built inside your own Zapier, Make, n8n, Shopify or cloud accounts with plain-English documentation.",
+          },
+          {
+            question: "Can you also add AI steps—like sorting leads or reading documents—into our integrations?",
+            answer: [
+              "Yes. Our ",
+              { href: "/services/ai-consulting-automation", label: "AI consulting & automation" },
+              " service starts with an AI Workflow Map and builds directly into the tools you already use.",
+            ],
+          },
         ],
       },
     ],
@@ -225,7 +841,25 @@ export const SERVICES: ServicePageContent[] = [
       { path: "/2026/11/connect-website-crm-payments-email.html", title: "How to connect your website, CRM, payments and email: a planning guide" },
       { path: "/2026/12/webhooks-vs-api-polling.html", title: "Webhooks vs API polling: how to keep your business apps in sync" },
       { path: "/2026/11/shopify-apps-vs-custom-app.html", title: "Shopify apps vs a custom app: signs your store has outgrown its apps" },
+      { path: "/2026/12/shopify-flow-automation-guide.html", title: "Shopify Flow: What to Automate Before Custom Code" },
     ],
+    finalCta: {
+      heading: "Talk it through on a free call",
+      paragraphs: [
+        [
+          "Call ",
+          { href: "tel:+13476593024", label: "347-659-3024" },
+          " or email ",
+          { href: "mailto:admin@thronetechnology.com", label: "admin@thronetechnology.com" },
+          ". The free 15-minute call is run by our partner Black Collar.",
+        ],
+      ],
+      label: "Book a free 15-minute call",
+    },
+    schema: {
+      serviceType: "Business app integrations",
+      catalogName: "Business app integration services",
+    },
   },
   {
     slug: "ai-consulting-automation",
@@ -421,52 +1055,185 @@ export const SERVICES: ServicePageContent[] = [
   {
     slug: "marketing",
     navLabel: "Marketing",
-    title: "Digital Marketing with Black Collar | Throne Technology",
+    title: "Digital Marketing for Small Businesses with Black Collar | Throne Technology",
     description:
-      "Marketing for small businesses, run with our partner Black Collar: campaigns, social media and content that send more of the right people to your website and booking calendar.",
+      "Small business digital marketing run with our partner Black Collar: campaigns, social media and landing pages connected directly to your website and booking flow.",
     eyebrow: "Marketing · with our partner Black Collar",
-    h1: "Marketing that brings in more bookings",
+    h1: "Marketing planned alongside your website and booking flow",
     intro: [
-      "A good website and booking setup only pay off when the right people find them. Throne Technology works with our partner Black Collar on marketing, so the site, the booking flow and the promotion are planned together.",
-      "On a free 15-minute call we look at what would bring you more bookings, whether that's your website, software or marketing.",
+      "A fast website and clean booking calendar only pay off when the right customers actually find them. Conversely, paying for ads or social content while sending visitors to a slow, confusing website wastes your budget.",
+      "Throne Technology partners with Black Collar so your marketing campaigns, social media, landing pages, website and booking flow are planned and executed together—not split between two teams pointing fingers at each other.",
     ],
     sections: [
       {
-        heading: "What we can help with",
-        bullets: [
-          "Marketing campaigns planned around the bookings or sales you want.",
-          "Social media content and posting for your business.",
-          "Landing pages and offers that give people a clear reason to book.",
-          "Making sure visitors who arrive from marketing can easily book, call or buy.",
+        heading: "What we help with",
+        items: [
+          {
+            lead: "Booking-focused campaigns:",
+            text: "Paid and organic campaigns structured around qualified inquiries, phone calls, bookings or online orders rather than vanity clicks.",
+          },
+          {
+            lead: "Social media content and posting:",
+            text: "Consistent, on-brand content that keeps your business visible to local and target customers.",
+          },
+          {
+            lead: "Campaign landing pages:",
+            text: "Fast, focused pages engineered by Throne Technology to match the exact promise of each campaign and make the next step obvious.",
+          },
+          {
+            lead: "Conversion and tracking cleanup:",
+            text: "Making sure booking buttons, inquiry forms and source tracking actually work on mobile before ad spend goes live.",
+          },
         ],
       },
       {
-        heading: "Website and marketing, handled together",
+        heading: "How the Throne Technology + Black Collar partnership works",
         paragraphs: [
-          "Because Throne Technology builds the website, booking and integrations, marketing isn't planned in isolation. If the page people land on is slow, confusing or hard to book from, that gets fixed as part of the same conversation.",
+          [
+            "When you book a free 15-minute discovery call on our ",
+            { href: "/appointments", label: "Appointments" },
+            " page, Black Collar runs that first conversation so we can look at your whole picture at once:",
+          ],
+        ],
+        items: [
+          {
+            lead: "Black Collar",
+            text: "leads marketing strategy, campaigns, social media and content.",
+          },
+          {
+            lead: "Throne Technology",
+            text: [
+              "handles the technical foundation—your ",
+              { href: "/services/websites", label: "website" },
+              ", ",
+              { href: "/services/shopify-development", label: "Shopify store" },
+              ", ",
+              { href: "/services/booking-custom-software", label: "booking system" },
+              ", ",
+              { href: "/services/business-app-integrations", label: "CRM integrations" },
+              " and ",
+              { href: "/services/ai-consulting-automation", label: "AI automation" },
+              ".",
+            ],
+          },
+        ],
+        closing: [
+          "If the biggest bottleneck is your website or booking flow, we fix that first. If your site is ready and you need consistent traffic, Black Collar steps in with a focused plan.",
         ],
       },
       {
-        heading: "The offer",
-        paragraphs: ["Ask about 3 months of marketing with no retainer."],
+        heading: "The no-retainer offer",
+        paragraphs: [
+          "Ask about 3 months of marketing with no retainer during your free 15-minute discovery call.",
+        ],
+      },
+      {
+        heading: "What you own",
+        paragraphs: [
+          "Just like our technical builds, your ad accounts, social profiles, domain, analytics and website stay in your business's name. You should never have to start over if you change partners later.",
+        ],
+      },
+      {
+        heading: "What drives marketing scope",
+        items: [
+          {
+            lead: "Current foundation:",
+            text: "Whether your website, landing pages and booking tracking are already solid or need cleanup before running traffic.",
+          },
+          {
+            lead: "Channels and content volume:",
+            text: "Social posting cadence, paid ad management, or local visibility work.",
+          },
+          {
+            lead: "Offer clarity:",
+            text: "Single core service vs. multiple service lines or seasonal events.",
+          },
+        ],
+      },
+      {
+        heading: "Related work",
+        paragraphs: [
+          [
+            "We also build internal tools and customer-facing web applications for Black Collar Media Group—including ",
+            { href: "/projects/links", label: "Links" },
+            "—so our engineering and marketing workflows stay tightly aligned. See all published work on our ",
+            { href: "/projects", label: "Projects" },
+            " page.",
+          ],
+        ],
+      },
+      {
+        heading: "Frequently asked questions",
+        faqs: [
+          {
+            question: "Why does Black Collar run the first 15-minute call?",
+            answer:
+              "Black Collar is our partner for discovery and marketing. Running the first call together lets us identify whether your biggest lever right now is marketing, your website, booking software, integrations or AI automation—without making you book separate calls.",
+          },
+          {
+            question: "Can we hire Throne Technology for a website or software without marketing?",
+            answer:
+              "Yes. Many clients hire Throne Technology strictly for web design, Shopify, custom software, integrations or AI automation. Marketing is optional.",
+          },
+          {
+            question: "Should we fix our website before spending money on ads?",
+            answer:
+              "Usually yes. Sending paid traffic to a slow mobile page or a broken inquiry form burns budget. Even a single focused landing page built cleanly can fix that before campaigns launch.",
+          },
+          {
+            question: "Will we keep ownership of our ad accounts and social channels?",
+            answer:
+              "Yes. Your ad accounts, social profiles, domain and customer lists stay under your business's control.",
+          },
+          {
+            question: "How does the 3-month no-retainer marketing offer work?",
+            answer: [
+              "Bring it up on your free 15-minute call on our ",
+              { href: "/appointments", label: "Appointments" },
+              " page, or email ",
+              { href: "mailto:admin@thronetechnology.com", label: "admin@thronetechnology.com" },
+              " and we will walk through what is included and whether it fits your business.",
+            ],
+          },
+        ],
       },
     ],
     articles: [
       { path: "/2026/11/landing-page-vs-full-website.html", title: "Landing page vs full website: which your business actually needs" },
       { path: "/2026/12/domain-hosting-email-ownership.html", title: "Who should own your domain, hosting and business email: an account ownership checklist" },
+      { path: "/2026/12/google-search-console-setup-guide.html", title: "Google Search Console Setup Guide for Small Business Sites" },
     ],
+    finalCta: {
+      heading: "Talk it through on a free call",
+      paragraphs: [
+        [
+          "Call ",
+          { href: "tel:+13476593024", label: "347-659-3024" },
+          " or email ",
+          { href: "mailto:admin@thronetechnology.com", label: "admin@thronetechnology.com" },
+          ". The free 15-minute call is run by our partner Black Collar.",
+        ],
+      ],
+      label: "Book a free 15-minute call",
+    },
+    schema: {
+      serviceType: "Digital marketing",
+      catalogName: "Digital marketing services",
+    },
   },
 ];
 
 export const SERVICES_INDEX = {
-  title: "Services: Websites, Software, Integrations & AI | Throne Technology",
+  title: "Services: Websites, Custom Software, Integrations & AI | Throne Technology",
   description:
-    "Throne Technology services: websites, booking and custom software, business app integrations, AI consulting and automation, and marketing.",
+    "Throne Technology services for NYC, Long Island and remote small businesses: websites, booking and custom software, app integrations, AI consulting and automation, and marketing with Black Collar.",
   h1: "Services for businesses that run on bookings and customers",
   intro:
-    "Websites, booking and custom software, business app integrations, AI consulting and automation, and marketing with our partner Black Collar. Start with a free 15-minute call about your business.",
+    "Websites, booking and custom software, business app integrations, AI consulting and automation, and marketing with our partner Black Collar. Start with a free 15-minute call about what would move the needle for your business.",
   summaries: {
     websites: "Sites that load fast on a phone, show what you offer, and make it easy to book, call or buy.",
+    "shopify-development":
+      "Custom Shopify storefronts, Liquid theme work, private Shopify apps, Flow automation and integrations built for stores that have outgrown templates.",
     "booking-custom-software":
       "Online booking, inquiry flows and custom tools that cut down the back-and-forth and admin.",
     "business-app-integrations":

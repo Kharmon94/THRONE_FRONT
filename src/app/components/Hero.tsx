@@ -7,6 +7,9 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="px-4 pt-14 pb-6 md:pt-20 md:pb-10">
       <div className="max-w-6xl mx-auto">
+        <p style={{ color: "#D4AF37", fontFamily: "var(--font-ui)", fontSize: "0.8rem", textTransform: "uppercase", letterSpacing: "0.15em" }}>
+          New York City & Long Island · Founded 2018
+        </p>
         <h1
           id="hero-title"
           className="font-display mt-3 max-w-3xl"
@@ -19,8 +22,7 @@ export function Hero() {
           className="mt-5 max-w-2xl"
           style={{ color: "var(--brand-muted)", fontSize: "1.05rem", lineHeight: 1.7 }}
         >
-          Tell us what you're trying to accomplish and we'll talk through the options. Pick a time
-          below to schedule a conversation.
+          Throne Technology builds websites, booking systems, Shopify stores, business app integrations and AI workflow automation for businesses across New York City and Long Island. Tell us what you're trying to accomplish and we'll talk through the options.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <BookingButton refTag="home-hero" label="Schedule a Conversation" />

@@ -7,7 +7,7 @@ import {
   pageH2,
   pageLink,
 } from "../components/PublicPageParts";
-import { APPOINTMENTS_AFTER, APPOINTMENTS_INTRO, APPOINTMENTS_META } from "../../config/publicPages";
+import { APPOINTMENTS_AFTER, APPOINTMENTS_CONTACT_LINE, APPOINTMENTS_INTRO, APPOINTMENTS_META } from "../../config/publicPages";
 
 export function AppointmentsPage() {
   return (
@@ -16,6 +16,7 @@ export function AppointmentsPage() {
       <div className="-mx-4">
         <Contact />
       </div>
+      <p className="mt-6 max-w-3xl" style={pageBody}>{APPOINTMENTS_CONTACT_LINE}</p>
       <div className="max-w-3xl">
         <CopySections sections={APPOINTMENTS_AFTER} />
         <section aria-labelledby="appointments-ready-title" className="mt-14 p-6 sm:p-8 rounded-2xl" style={{ background: "rgba(212,175,55,0.06)", border: "1px solid rgba(212,175,55,0.22)" }}>

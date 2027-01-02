@@ -69,7 +69,7 @@ const navBtnBase: React.CSSProperties = {
   transition: "all 0.2s",
 };
 
-export function Contact() {
+export function Contact({ showPartnerNote = true }: { showPartnerNote?: boolean }) {
   const reduce = useReduceAnimations();
   const ref = useRef(null);
   const inView = useInView(ref, { once: true, margin: "-80px" });
@@ -219,7 +219,7 @@ export function Contact() {
           >
             Schedule a Conversation
           </h2>
-          <BookingPartnerNote align="center" />
+          {showPartnerNote && <BookingPartnerNote align="center" />}
         </motion.div>
 
         <motion.div

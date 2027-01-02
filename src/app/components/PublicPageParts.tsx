@@ -63,9 +63,17 @@ export function CopySections({ sections }: { sections: CopySection[] }) {
             )}
             {s.links && (
               <ul className="mt-4 space-y-2">
-                {s.links.map((l) => (
-                  <li key={l.href}><a href={l.href} style={pageLink}>{l.label}</a></li>
-                ))}
+                {s.links.map((l) => {
+                  const external = /^https:\/\//i.test(l.href);
+                  return (
+                    <li key={l.href}>
+                      <a href={l.href} style={pageLink} {...(external ? { target: "_blank", rel: "noopener" } : {})}>
+                        {l.label}
+                        {external && <span className="sr-only"> (opens in a new tab)</span>}
+                      </a>
+                    </li>
+                  );
+                })}
               </ul>
             )}
           </section>
